@@ -1,10 +1,16 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-type Language = 'en' | 'ru';
+export type Language = 'en' | 'ru';
+
+// The visitor's choice is remembered in this browser under this key.
+const STORAGE_KEY = 'numen.language';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
+  // Looks up a dot path such as 'home.hero.titleLines'. Entries are strings, or arrays and
+  // objects for structured copy. A missing entry returns the key itself, so a gap shows up
+  // on the page instead of silently falling back to the other language.
   t: (key: string) => any;
 }
 
@@ -18,758 +24,442 @@ export function useLanguage() {
   return context;
 }
 
-interface LanguageProviderProps {
-  children: ReactNode;
+function readStoredLanguage(): Language {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'en' || stored === 'ru') return stored;
+  } catch {
+    // Storage can be blocked (privacy settings); English is the default.
+  }
+  return 'en';
 }
 
-export function LanguageProvider({ children }: LanguageProviderProps) {
-  const [language, setLanguage] = useState<Language>('en');
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  // Read synchronously so a returning Russian-language visitor never sees an English flash.
+  const [language, setLanguageState] = useState<Language>(readStoredLanguage);
 
-  const t = (key: string): any => {
-    const keys = key.split('.');
-    let value: any = translations[language];
-    
-    for (const k of keys) {
-      if (value && typeof value === 'object' && value !== null) {
-        value = value[k];
-      } else {
-        return key; // Return key if translation not found
-      }
+  // Screen readers, hyphenation and font fallback all follow <html lang>.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const setLanguage = useCallback((next: Language) => {
+    setLanguageState(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Not remembered, but the switch still applies for this visit.
     }
-    
-    return value !== undefined ? value : key;
-  };
+  }, []);
 
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
+  const t = useCallback(
+    (key: string): any => {
+      let value: any = translations[language];
+      for (const part of key.split('.')) {
+        if (value === null || typeof value !== 'object') return key;
+        value = value[part];
+      }
+      return value !== undefined ? value : key;
+    },
+    [language],
   );
+
+  const value = useMemo(() => ({ language, setLanguage, t }), [language, setLanguage, t]);
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
+// Every key must exist in both languages. English copy is the approved design's
+// (design/reference/Main.dc.html). Article text (title, body, author, tags) comes from the
+// database and is shown as stored; the admin pages are English only.
 const translations = {
   en: {
+    meta: {
+      siteTitle: 'Numen Analytics',
+    },
+    header: {
+      skip: 'Skip to content',
+      homeLabel: 'Numen Analytics, home',
+      primaryNav: 'Primary',
+      menu: 'Menu',
+      close: 'Close',
+      menuNav: 'Menu',
+      language: 'Language',
+    },
+    // Section links, shared by the header and footer.
     nav: {
-      home: 'Home',
-      mission: 'Mission',
-      valueChain: 'Value Chain',
-      advantage: 'Advantage',
-      team: 'Team',
+      platform: 'Platform',
+      forecasting: 'Forecasting',
+      advisory: 'Advisory',
       analysis: 'Analysis',
-      investment: 'Investment',
-      vision: 'Vision',
+      team: 'Team',
+      'central-asia': 'Why Central Asia',
+      risks: 'Risk areas',
+      mission: 'Mission',
     },
-    hero: {
-      badge: 'NEXT-GENERATION INTELLIGENCE',
-      title: 'Numen Intelligence',
-      subtitle: 'Advanced AI-Powered Geopolitical Risk Analysis for Central Asia',
-      description: 'Leveraging cutting-edge artificial intelligence and deep regional expertise to deliver unprecedented strategic intelligence for investors, policymakers, and enterprises operating in Central Asian markets.',
-      cta: 'Explore Intelligence Platform',
-      scroll: 'Scroll to explore',
-    },
-    mission: {
-      badge: 'OUR MISSION',
-      title: 'Transforming Uncertainty into Strategic Advantage',
-      vision: {
-        title: 'Vision',
-        content: 'To become the definitive intelligence platform for Central Asia, trusted by global leaders for critical decision-making in one of the world\'s most dynamic emerging regions.',
+    home: {
+      hero: {
+        titleLines: ['The Strategic', 'Analytics', 'Company'],
+        forEurasia: 'for Eurasia',
+        leadLeft: 'We don’t just explain what happened.',
+        leadRight: 'We identify what happens next.',
+        cta: 'Read the analysis',
+        inFocus: 'In focus',
+        capitals: 'Focus the globe on a capital',
+        globe: 'A dotted globe centred on Eurasia. It turns to each regional capital in turn. Drag to rotate it.',
+        compass: ['Foresight', 'Signals', 'Scenarios', 'Risk'],
+      },
+      // The globe's cities. Countries are shown for the capitals it scans.
+      cities: {
+        astana: { name: 'Astana', country: 'Kazakhstan' },
+        tashkent: { name: 'Tashkent', country: 'Uzbekistan' },
+        bishkek: { name: 'Bishkek', country: 'Kyrgyzstan' },
+        dushanbe: { name: 'Dushanbe', country: 'Tajikistan' },
+        ashgabat: { name: 'Ashgabat', country: 'Turkmenistan' },
+        baku: { name: 'Baku', country: 'Azerbaijan' },
+        tbilisi: { name: 'Tbilisi', country: 'Georgia' },
+        yerevan: { name: 'Yerevan', country: 'Armenia' },
+        ulaanbaatar: { name: 'Ulaanbaatar', country: 'Mongolia' },
+        almaty: { name: 'Almaty' },
+        moscow: { name: 'Moscow' },
+        beijing: { name: 'Beijing' },
+        istanbul: { name: 'Istanbul' },
+        tehran: { name: 'Tehran' },
+        urumqi: { name: 'Ürümqi' },
+        aktau: { name: 'Aktau' },
+      },
+      services: {
+        title: 'From signal to decision',
+        intro:
+          'Three disciplines, one chain of reasoning. Each step feeds the next, so a recommendation can always be traced back to the evidence behind it.',
+        platform: {
+          name: 'Platform',
+          label: 'AI signal detection',
+          description:
+            'Models that monitor regional press, official statements, and trade and market data, then flag the shifts worth an analyst’s attention.',
+        },
+        forecasting: {
+          name: 'Forecasting',
+          label: 'Scenarios & foresight',
+          description:
+            'Signals become explicit scenarios, each with its assumptions and likelihood stated, and revisited as new evidence comes in.',
+        },
+        advisory: {
+          name: 'Advisory',
+          label: 'Decision advantage',
+          description:
+            'Briefings and tailored analysis for investors, companies and public institutions with decisions to make in the region.',
+        },
+      },
+      analysis: {
+        title: 'Central Asian Analysis & Daily Digests',
+        intro: 'Commentary on Central Asia and the wider region from the Numen team.',
+        filters: 'Filter analysis by topic',
+        all: 'All',
+        readArticle: 'Read the article',
+        loading: 'Loading the latest analysis…',
+        error: 'The analysis could not be loaded. Please try again later.',
+        empty: 'No analysis has been published yet.',
+      },
+      team: {
+        title: 'The team',
+        intro:
+          'Founders with backgrounds in political analysis, infrastructure investment, energy security and machine learning.',
+        linkedin: '{name} on LinkedIn',
+        members: {
+          kabdygali: {
+            role: 'CEO and Co-Founder',
+            expertise: 'Political analysis and infrastructure investment',
+            education: 'Harvard College',
+          },
+          mussa: {
+            role: 'CTO and Co-Founder',
+            expertise: 'AI applications, data science and machine learning',
+            education: 'Columbia University',
+          },
+          bakirov: {
+            role: 'Co-Founder',
+            expertise: 'Geopolitical risk, energy security and public policy',
+            education: 'Harvard Kennedy School',
+          },
+        },
+      },
+      // The next three sections are adapted from the previous site, without its unsourced
+      // figures, partnership claims, investment and roadmap content.
+      region: {
+        title: 'Central Asia at a historic inflection point',
+        intro:
+          'China’s Belt and Road Initiative, Russia’s evolving influence, vast energy resources and growing geopolitical weight make Central Asia one of the world’s most critical, yet least understood, regions.',
+        whyTitle: 'Why it matters now',
+        reasons: [
+          'A strategic corridor between Europe and Asia, drawing major infrastructure investment',
+          'Vast untapped energy and mineral resources: oil, gas, uranium and rare earths',
+          'A growing population and fast-expanding consumer markets',
+          'Intensifying geopolitical competition between China, Russia, the United States and the EU',
+          'A critical role in global supply chains and energy security',
+        ],
+        gapTitle: 'The intelligence gap',
+        gapText:
+          'Despite its importance, Central Asia remains underserved by existing intelligence providers. Global firms often lack regional expertise, and regional analysis rarely combines global standards with modern data tools.',
+        answerTitle: 'Our answer',
+        answerText:
+          'We close this gap by combining AI with deep regional expertise, giving companies and governments the precise, actionable intelligence they need to navigate Central Asia’s complexity.',
+      },
+      risks: {
+        title: 'The risks we track',
+        intro: 'From politics and markets to energy and water: the areas we follow across the region.',
+        areas: {
+          political: { name: 'Political stability', description: 'Stability indicators and assessment of regime risk.' },
+          economic: { name: 'Economic volatility', description: 'Volatility forecasting and currency risk.' },
+          social: { name: 'Social unrest', description: 'Early signs of unrest, read through public sentiment.' },
+          trade: { name: 'Cross-border trade', description: 'Trade flow analysis and alerts on disruption.' },
+          energy: { name: 'Energy security', description: 'Monitoring of energy supply and pipeline risk.' },
+          water: { name: 'Water and environment', description: 'Conflicts over water resources and environmental risk.' },
+        },
       },
       mission: {
-        title: 'Mission',
-        content: 'We empower clients with AI-enhanced intelligence that transcends traditional analysis. By synthesizing vast data streams—from economic indicators and political developments to social media sentiment and satellite imagery—we provide actionable insights that drive strategic success in Central Asian markets.',
-      },
-      values: {
-        title: 'Core Values',
-        items: [
-          'Precision: Uncompromising accuracy in every analysis',
-          'Innovation: Pioneering AI methodologies for geopolitical intelligence',
-          'Integrity: Objective, unbiased insights free from political influence',
-          'Expertise: Deep regional knowledge combined with technological excellence',
-        ],
-      },
-    },
-    valueChain: {
-      badge: 'VALUE CHAIN',
-      title: 'Three-Pillar Intelligence Architecture',
-      description: 'Our comprehensive intelligence ecosystem transforms raw data into strategic advantage through three interconnected phases.',
-      collection: {
-        title: 'Intelligence Collection',
-        subtitle: 'Multi-Source Data Aggregation',
-        items: [
-          'Open-source intelligence (OSINT) from 10,000+ regional sources',
-          'Proprietary economic databases tracking 120+ indicators',
-          'Real-time news monitoring in 8 languages',
-          'Social media sentiment analysis across major platforms',
-          'Satellite imagery and geospatial intelligence',
-          'Expert network consultations with regional specialists',
-        ],
-      },
-      processing: {
-        title: 'AI Processing Engine',
-        subtitle: 'Machine Learning & Natural Language Processing',
-        items: [
-          'Advanced NLP for multilingual document analysis',
-          'Machine learning models trained on 15 years of regional data',
-          'Predictive algorithms for risk forecasting',
-          'Automated pattern recognition across disparate data sources',
-          'Real-time anomaly detection and alert systems',
-          'Continuous model refinement through supervised learning',
-        ],
-      },
-      delivery: {
-        title: 'Strategic Delivery',
-        subtitle: 'Actionable Intelligence Products',
-        items: [
-          'Daily intelligence briefings and critical alerts',
-          'In-depth analytical reports on key developments',
-          'Custom risk assessments for specific investments',
-          'Interactive dashboards with real-time data visualization',
-          'Scenario planning and forecasting tools',
-          'Direct analyst consultation for premium clients',
-        ],
-      },
-    },
-    advantage: {
-      badge: 'COMPETITIVE ADVANTAGE',
-      title: 'Why Numen Intelligence Leads the Market',
-      description: 'Our unique combination of advanced technology, regional expertise, and proven track record sets us apart in the Central Asian intelligence landscape.',
-      aiModule: {
-        title: 'Proprietary AI Risk Module',
-        accuracy: '89% Prediction Accuracy',
-        accuracyDesc: 'Validated against 3+ years of regional events',
-        parameters: '120+ Risk Parameters',
-        parametersDesc: 'Comprehensive multi-dimensional analysis',
-        features: [
-          'Political stability indicators and regime risk assessment',
-          'Economic volatility forecasting and currency risk models',
-          'Social unrest prediction through sentiment analysis',
-          'Cross-border trade flow analysis and disruption alerts',
-          'Energy security monitoring and pipeline risk assessment',
-          'Water resource conflict modeling and environmental risks',
-        ],
-      },
-      partnerships: {
-        title: 'Elite Academic & Professional Partnerships',
-        description: 'Collaboration with world-leading institutions ensures cutting-edge methodology and credibility.',
-        institutions: [
-          {
-            name: 'Harvard University',
-            role: 'Economic Modeling & Research Methodology',
-          },
-          {
-            name: 'MIT',
-            role: 'AI Development & Machine Learning Architecture',
-          },
-          {
-            name: 'Nobel Laureates',
-            role: 'Economic Advisory Board (2 Nobel Prize winners)',
-          },
-          {
-            name: 'Regional Universities',
-            role: 'Local expertise and on-ground intelligence networks',
-          },
-        ],
-      },
-      track: {
-        title: 'Proven Track Record',
-        stats: [
-          {
-            value: '250+',
-            label: 'Daily Intelligence Digests Published',
-          },
-          {
-            value: '89%',
-            label: 'Prediction Accuracy Rate',
-          },
-          {
-            value: '50+',
-            label: 'Enterprise Clients Served',
-          },
-          {
-            value: '24/7',
-            label: 'Real-Time Monitoring',
-          },
-        ],
-      },
-    },
-    team: {
-      badge: 'OUR TEAM',
-      title: 'Expert Leadership & Advisory Board',
-      description: 'Our team combines decades of experience in geopolitical analysis, regional expertise, and cutting-edge technology to deliver unparalleled intelligence insights for Central Asia.',
-      advisoryTitle: 'Advisory Board',
-      advisoryDescription: 'Supported by distinguished advisors from Harvard, MIT, and Nobel laureates in Economics',
-      institutions: ['Harvard University', 'MIT', 'Nobel Laureates', 'Former Policymakers'],
-      expertise: 'Expertise',
-      education: 'Education',
-      members: [
-        {
-          name: 'Talgat Kabdygali',
-          role: 'CEO, Co-Founder',
-          expertise: 'Political Analysis, Infrastructure Investment',
-          education: 'Harvard College',
-        },
-        {
-          name: 'Aidynbek Mussa',
-          role: 'CTO, Co-Founder',
-          expertise: 'AI Applications, Data Science, Machine Learning',
-          education: 'Columbia University',
-        },
-        {
-          name: 'Sagit Bakirov',
-          role: 'Co-Founder',
-          expertise: 'Geopolitical Risk, Energy Security, Public Policy',
-          education: 'Harvard Kennedy School',
-        },
-      ],
-    },
-    analysis: {
-      badge: 'INTELLIGENCE HUB',
-      title: 'Central Asian Analysis & Daily Digests',
-      description: 'Real-time intelligence, daily digests, and in-depth analysis covering economic trends, geopolitical developments, trade flows, and strategic insights across the Central Asian region.',
-      filter: 'Filter by Category:',
-      categories: {
-        all: 'All',
-        economics: 'Economics',
-        trade: 'Trade',
-        energy: 'Energy',
-        geopolitics: 'Geopolitics',
-        environment: 'Environment',
-        technology: 'Technology',
-      },
-      readMore: 'Read More',
-      stats: {
-        digests: 'Daily Digests Published',
-        accuracy: 'Prediction Accuracy',
-        monitoring: 'Real-Time Monitoring',
-      },
-      subscribe: {
-        title: 'Subscribe to Daily Intelligence Briefings',
-        description: 'Receive curated analysis and breaking developments directly to your inbox every morning',
-        button: 'Subscribe Now',
-      },
-    },
-    investment: {
-      badge: 'INVESTMENT OPPORTUNITY',
-      title: 'Seed Round Investment Proposal',
-      description: 'Join us in revolutionizing Central Asian intelligence. Strategic seed funding will accelerate platform development, expand our AI capabilities, and establish market dominance.',
-      allocation: {
-        title: 'Capital Allocation ($2M Seed Round)',
-        items: [
-          {
-            percentage: '40%',
-            title: 'AI Platform Development',
-            description: 'Enhance machine learning models, expand NLP capabilities, scale infrastructure',
-          },
-          {
-            percentage: '30%',
-            title: 'Team Expansion',
-            description: 'Hire regional analysts, data scientists, and senior engineers',
-          },
-          {
-            percentage: '20%',
-            title: 'Market Development',
-            description: 'Client acquisition, strategic partnerships, brand positioning',
-          },
-          {
-            percentage: '10%',
-            title: 'Operations & Legal',
-            description: 'Office setup, legal framework, compliance infrastructure',
-          },
-        ],
-      },
-      revenue: {
-        title: 'Revenue Model & Growth Projections',
-        streams: [
-          {
-            title: 'Subscription Tiers',
-            items: [
-              'Basic: $2,000/month - Daily briefings and reports',
-              'Professional: $7,500/month - Full platform access + analyst support',
-              'Enterprise: $25,000/month - Custom intelligence + dedicated team',
-            ],
-          },
-          {
-            title: 'Custom Consulting',
-            items: [
-              'Due diligence for M&A transactions',
-              'Country-specific risk assessments',
-              'Crisis response intelligence',
-            ],
-          },
-          {
-            title: 'Data Licensing',
-            items: [
-              'API access to proprietary datasets',
-              'White-label intelligence products',
-            ],
-          },
-        ],
-        projections: {
-          title: 'Financial Projections',
-          year1: { revenue: '$500K', clients: '25' },
-          year2: { revenue: '$2.5M', clients: '100' },
-          year3: { revenue: '$8M', clients: '250' },
+        title: 'Transforming uncertainty into strategic advantage',
+        statement:
+          'We give clients AI-enhanced intelligence that goes beyond traditional analysis. By bringing together economic indicators, political developments and public sentiment, we turn the region’s data into actionable insight for strategic decisions in Central Asian markets.',
+        visionTitle: 'Vision',
+        vision:
+          'To become the definitive intelligence platform for Central Asia, trusted by global leaders for critical decisions in one of the world’s most dynamic emerging regions.',
+        valuesTitle: 'Core values',
+        values: {
+          precision: { name: 'Precision', description: 'Uncompromising accuracy in every analysis.' },
+          innovation: { name: 'Innovation', description: 'Pioneering AI methods for geopolitical intelligence.' },
+          integrity: { name: 'Integrity', description: 'Objective, unbiased insight, free from political influence.' },
+          expertise: { name: 'Expertise', description: 'Deep regional knowledge combined with technological excellence.' },
         },
       },
-      investor: {
-        title: 'Investor Benefits',
-        items: [
-          'Early access to high-growth emerging market intelligence sector',
-          'Proprietary AI technology with defensible moat',
-          'Established relationships with elite academic institutions',
-          'First-mover advantage in underserved Central Asian market',
-          'Clear path to profitability with recurring revenue model',
-          'Potential strategic acquisition targets (larger intelligence firms, consultancies)',
-        ],
-      },
     },
-    vision: {
-      badge: '2028 VISION',
-      title: 'Building the Future of Geopolitical Intelligence',
-      description: 'Our roadmap transforms Numen Intelligence into the indispensable platform for Central Asian strategic decision-making.',
-      milestones: [
-        {
-          year: '2025-2026',
-          title: 'Platform Excellence',
-          items: [
-            'Launch full-featured web and mobile platforms',
-            'Achieve 100 enterprise clients across finance, energy, and government sectors',
-            'Expand coverage to all five Central Asian countries',
-            'Establish partnerships with major financial institutions',
-          ],
-        },
-        {
-          year: '2026-2027',
-          title: 'Regional Dominance',
-          items: [
-            'Become the recognized leader in Central Asian intelligence',
-            '250+ clients including Fortune 500 companies',
-            'Open offices in Almaty, Tashkent, and Astana',
-            'Launch specialized industry verticals (energy, mining, infrastructure)',
-          ],
-        },
-        {
-          year: '2027-2028',
-          title: 'Global Expansion',
-          items: [
-            'Extend coverage to Caucasus region and Mongolia',
-            'Strategic partnerships with international intelligence firms',
-            'Series B funding round ($15-20M) for geographic expansion',
-            'Position for strategic acquisition or IPO',
-          ],
-        },
-      ],
-      longTerm: {
-        title: 'Long-term Strategic Goals',
-        items: [
-          'Establish Numen as the global standard for emerging market intelligence',
-          'Develop predictive capabilities for global commodity markets',
-          'Create the most comprehensive database on Central Asian political economy',
-          'Build technology platform licensable to other regional intelligence providers',
-        ],
-      },
-    },
-    conclusion: {
-      badge: 'THE OPPORTUNITY',
-      title: 'Central Asia at a Historic Inflection Point',
-      description: 'The convergence of China\'s Belt and Road Initiative, Russia\'s evolving influence, massive energy resources, and growing geopolitical significance makes Central Asia one of the world\'s most critical yet least understood regions.',
-      why: {
-        title: 'Why Central Asia Matters Now',
-        items: [
-          'Strategic corridor between Europe and Asia with $1+ trillion in infrastructure investment',
-          'Vast untapped energy resources (oil, gas, uranium, rare earth minerals)',
-          'Population of 75 million with rapidly growing consumer markets',
-          'Geopolitical competition intensifying between China, Russia, US, and EU',
-          'Critical role in global supply chains and energy security',
-        ],
-      },
-      gap: {
-        title: 'The Intelligence Gap',
-        description: 'Despite its importance, Central Asia remains dramatically underserved by existing intelligence providers. Traditional firms lack regional expertise and technological sophistication. Local analysts lack global standards and AI capabilities.',
-      },
-      solution: {
-        title: 'Numen Intelligence: The Solution',
-        description: 'We bridge this gap with a unique combination of cutting-edge AI, deep regional expertise, and world-class academic partnerships. Our platform delivers the precise, actionable intelligence that enterprises and governments need to navigate Central Asian complexity.',
-      },
-      call: {
-        title: 'Join Us in Shaping the Future',
-        description: 'This is a rare opportunity to invest in a high-growth intelligence platform addressing a massive underserved market. With proven technology, elite partnerships, and strong founding team, Numen Intelligence is positioned to dominate Central Asian strategic intelligence.',
-        contact: 'Contact Us',
-        contactDescription: 'For investment inquiries and partnership opportunities',
-      },
+    footer: {
+      tagline: 'The Strategic Analytics Company for Eurasia',
+      whatWeDo: 'What we do',
+      company: 'Company',
+      follow: 'Follow',
     },
     article: {
-      backButton: 'Back to Intelligence Hub',
-      author: 'Author',
-      readTime: 'read',
+      loading: 'Loading…',
+      notFound: 'This article could not be found. It may have been removed.',
+      loadError: 'The article could not be loaded. Please try again later.',
+      backButton: 'Back to analysis',
       share: 'Share',
+      linkCopied: 'Link copied',
       tags: 'Tags',
-      readMoreArticles: 'Read More Articles',
-      moreTitle: 'More from Numen Intelligence',
-      moreDescription: 'Explore our comprehensive analysis and daily digests covering Central Asia\'s economic trends, geopolitical developments, and strategic insights.',
-      viewAll: 'View All Articles',
+      moreTitle: 'More from Numen Analytics',
+      moreDescription:
+        "Explore our analysis and daily digests on Central Asia's economic trends, geopolitical developments and strategic shifts.",
+      viewAll: 'View all articles',
+    },
+    // Article types and categories (the admin form's fixed lists), and read time.
+    labels: {
+      types: {
+        Article: 'Article',
+        'Daily Digest': 'Daily Digest',
+      },
+      categories: {
+        Economics: 'Economics',
+        Trade: 'Trade',
+        Energy: 'Energy',
+        Geopolitics: 'Geopolitics',
+        Environment: 'Environment',
+        Technology: 'Technology',
+      },
+      // null: English shows the read time exactly as stored ("4 min read").
+      readTime: null,
     },
   },
   ru: {
+    meta: {
+      siteTitle: 'Numen Analytics',
+    },
+    header: {
+      skip: 'Перейти к содержанию',
+      homeLabel: 'Numen Analytics, главная',
+      primaryNav: 'Основная навигация',
+      menu: 'Меню',
+      close: 'Закрыть',
+      menuNav: 'Меню',
+      language: 'Язык',
+    },
     nav: {
-      home: 'Главная',
-      mission: 'Миссия',
-      valueChain: 'Цепочка ценности',
-      advantage: 'Преимущества',
-      team: 'Команда',
+      platform: 'Платформа',
+      forecasting: 'Прогнозы',
+      advisory: 'Консалтинг',
       analysis: 'Аналитика',
-      investment: 'Инвестиции',
-      vision: 'Видение',
+      team: 'Команда',
+      'central-asia': 'Почему Центральная Азия',
+      risks: 'Риски',
+      mission: 'Миссия',
     },
-    hero: {
-      badge: 'АНАЛИТИКА НОВОГО ПОКОЛЕНИЯ',
-      title: 'Numen Intelligence',
-      subtitle: 'Передовой ИИ-анализ геополитических рисков для Центральной Азии',
-      description: 'Используя передовой искусственный интеллект и глубокую региональную экспертизу для предоставления беспрецедентной стратегической аналитики инвесторам, политикам и предприятиям, работающим на рынках Центральной Азии.',
-      cta: 'Изучить платформу',
-      scroll: 'Прокрутите вниз',
-    },
-    mission: {
-      badge: 'НАША МИССИЯ',
-      title: 'Превращаем неопределённость в стратегическое преимущество',
-      vision: {
-        title: 'Видение',
-        content: 'Стать ведущей платформой аналитики для Центральной Азии, которой доверяют мировые лидеры при принятии критически важных решений в одном из самых динамичных развивающихся регионов мира.',
+    home: {
+      hero: {
+        titleLines: ['Стратегическая', 'аналитическая', 'компания'],
+        forEurasia: 'для Евразии',
+        leadLeft: 'Мы не просто объясняем, что произошло.',
+        leadRight: 'Мы определяем, что произойдёт дальше.',
+        cta: 'Читать аналитику',
+        inFocus: 'В фокусе',
+        capitals: 'Повернуть глобус к столице',
+        globe:
+          'Точечный глобус с центром на Евразии. Он по очереди поворачивается к каждой столице региона. Перетащите, чтобы повернуть его.',
+        compass: ['Предвидение', 'Сигналы', 'Сценарии', 'Риск'],
+      },
+      cities: {
+        astana: { name: 'Астана', country: 'Казахстан' },
+        tashkent: { name: 'Ташкент', country: 'Узбекистан' },
+        bishkek: { name: 'Бишкек', country: 'Кыргызстан' },
+        dushanbe: { name: 'Душанбе', country: 'Таджикистан' },
+        ashgabat: { name: 'Ашхабад', country: 'Туркменистан' },
+        baku: { name: 'Баку', country: 'Азербайджан' },
+        tbilisi: { name: 'Тбилиси', country: 'Грузия' },
+        yerevan: { name: 'Ереван', country: 'Армения' },
+        ulaanbaatar: { name: 'Улан-Батор', country: 'Монголия' },
+        almaty: { name: 'Алматы' },
+        moscow: { name: 'Москва' },
+        beijing: { name: 'Пекин' },
+        istanbul: { name: 'Стамбул' },
+        tehran: { name: 'Тегеран' },
+        urumqi: { name: 'Урумчи' },
+        aktau: { name: 'Актау' },
+      },
+      services: {
+        title: 'От сигнала к решению',
+        intro:
+          'Три дисциплины, одна цепочка рассуждений. Каждый шаг становится основой для следующего, поэтому любую рекомендацию всегда можно проследить до фактов, на которых она построена.',
+        platform: {
+          name: 'Платформа',
+          label: 'ИИ-мониторинг сигналов',
+          description:
+            'Модели отслеживают региональную прессу, официальные заявления, торговые и рыночные данные и отмечают сдвиги, которые заслуживают внимания аналитика.',
+        },
+        forecasting: {
+          name: 'Прогнозы',
+          label: 'Сценарии и предвидение',
+          description:
+            'Сигналы превращаются в чёткие сценарии: для каждого указаны допущения и вероятность, и каждый пересматривается по мере появления новых данных.',
+        },
+        advisory: {
+          name: 'Консалтинг',
+          label: 'Преимущество в решениях',
+          description:
+            'Брифинги и аналитика под задачу для инвесторов, компаний и государственных институтов, которым предстоит принимать решения в регионе.',
+        },
+      },
+      analysis: {
+        title: 'Анализ Центральной Азии и ежедневные дайджесты',
+        intro: 'Комментарии команды Numen о Центральной Азии и регионе в целом.',
+        filters: 'Фильтр по темам',
+        all: 'Все',
+        readArticle: 'Читать статью',
+        loading: 'Загружаем свежую аналитику…',
+        error: 'Не удалось загрузить аналитику. Попробуйте позже.',
+        empty: 'Аналитика пока не опубликована.',
+      },
+      team: {
+        title: 'Команда',
+        intro:
+          'Основатели с опытом в политическом анализе, инфраструктурных инвестициях, энергетической безопасности и машинном обучении.',
+        linkedin: '{name} в LinkedIn',
+        members: {
+          kabdygali: {
+            role: 'Генеральный директор и сооснователь',
+            expertise: 'Политический анализ и инфраструктурные инвестиции',
+            education: 'Гарвардский колледж',
+          },
+          mussa: {
+            role: 'Технический директор и сооснователь',
+            expertise: 'Прикладной ИИ, наука о данных и машинное обучение',
+            education: 'Колумбийский университет',
+          },
+          bakirov: {
+            role: 'Сооснователь',
+            expertise: 'Геополитические риски, энергетическая безопасность и государственная политика',
+            education: 'Школа Кеннеди Гарвардского университета',
+          },
+        },
+      },
+      region: {
+        title: 'Центральная Азия на историческом переломе',
+        intro:
+          'Китайская инициатива «Пояс и путь», меняющееся влияние России, огромные запасы энергоресурсов и растущий геополитический вес делают Центральную Азию одним из самых важных и при этом наименее изученных регионов мира.',
+        whyTitle: 'Почему это важно сейчас',
+        reasons: [
+          'Стратегический коридор между Европой и Азией, привлекающий крупные инвестиции в инфраструктуру',
+          'Огромные неосвоенные запасы энергоресурсов и полезных ископаемых: нефть, газ, уран, редкоземельные металлы',
+          'Растущее население и быстро расширяющиеся потребительские рынки',
+          'Усиление геополитической конкуренции между Китаем, Россией, США и ЕС',
+          'Ключевая роль в глобальных цепочках поставок и энергетической безопасности',
+        ],
+        gapTitle: 'Аналитический разрыв',
+        gapText:
+          'При всей своей значимости Центральная Азия по-прежнему плохо охвачена существующими аналитическими компаниями. Глобальным фирмам часто не хватает знания региона, а региональной аналитике редко удаётся сочетать мировые стандарты с современными инструментами работы с данными.',
+        answerTitle: 'Наш ответ',
+        answerText:
+          'Мы закрываем этот разрыв, соединяя искусственный интеллект с глубоким знанием региона, и даём компаниям и государственным органам точную практическую аналитику для работы в сложных условиях Центральной Азии.',
+      },
+      risks: {
+        title: 'Риски, которые мы отслеживаем',
+        intro: 'От политики и рынков до энергетики и воды: направления, за которыми мы следим в регионе.',
+        areas: {
+          political: { name: 'Политическая стабильность', description: 'Индикаторы стабильности и оценка режимных рисков.' },
+          economic: { name: 'Экономическая волатильность', description: 'Прогноз волатильности и валютные риски.' },
+          social: { name: 'Социальная напряжённость', description: 'Ранние признаки волнений по анализу общественных настроений.' },
+          trade: { name: 'Трансграничная торговля', description: 'Анализ торговых потоков и предупреждения о сбоях.' },
+          energy: { name: 'Энергетическая безопасность', description: 'Мониторинг энергоснабжения и рисков для трубопроводов.' },
+          water: { name: 'Вода и экология', description: 'Конфликты из-за водных ресурсов и экологические риски.' },
+        },
       },
       mission: {
-        title: 'Миссия',
-        content: 'Мы предоставляем клиентам аналитику на основе ИИ, которая превосходит традиционный анализ. Синтезируя огромные потоки данных — от экономических показателей и политических событий до настроений в социальных сетях и спутниковых снимков — мы предоставляем практические выводы, которые обеспечивают стратегический успех на рынках Центральной Азии.',
-      },
-      values: {
-        title: 'Основные ценности',
-        items: [
-          'Точность: Непревзойденная точность в каждом анализе',
-          'Инновации: Передовые методы ИИ для геополитической аналитики',
-          'Честность: Объективные, беспристрастные выводы без политического влияния',
-          'Экспертиза: Глубокие региональные знания в сочетании с технологическим совершенством',
-        ],
-      },
-    },
-    valueChain: {
-      badge: 'ЦЕПОЧКА ЦЕННОСТИ',
-      title: 'Трехкомпонентная архитектура аналитики',
-      description: 'Наша комплексная экосистема аналитики преобразует необработанные данные в стратегическое преимущество через три взаимосвязанные фазы.',
-      collection: {
-        title: 'Сбор данных',
-        subtitle: 'Многоисточниковая агрегация данных',
-        items: [
-          'Разведка из открытых источников (OSINT) из более чем 10 000 региональных источников',
-          'Собственные экономические базы данных, отслеживающие 120+ показателей',
-          'Мониторинг новостей в реальном времени на 8 языках',
-          'Анализ настроений в социальных сетях на основных платформах',
-          'Спутниковые снимки и геопространственная аналитика',
-          'Консультации с экспертной сетью региональных специалистов',
-        ],
-      },
-      processing: {
-        title: 'Движок обработки на ИИ',
-        subtitle: 'Машинное обучение и обработка естественного языка',
-        items: [
-          'Продвинутая обработка естественного языка для многоязычного анализа документов',
-          'Модели машинного обучения, обученные на 15-летних региональных данных',
-          'Алгоритмы прогнозирования для оценки рисков',
-          'Автоматическое распознавание паттернов в разрозненных источниках данных',
-          'Обнаружение аномалий в реальном времени и системы оповещения',
-          'Непрерывная доработка моделей через контролируемое обучение',
-        ],
-      },
-      delivery: {
-        title: 'Стратегическая доставка',
-        subtitle: 'Практические аналитические продукты',
-        items: [
-          'Ежедневные аналитические брифинги и критические оповещения',
-          'Углубленные аналитические отчеты о ключевых событиях',
-          'Индивидуальные оценки рисков для конкретных инвестиций',
-          'Интерактивные дашборды с визуализацией данных в реальном времени',
-          'Инструменты планирования сценариев и прогнозирования',
-          'Прямые консультации с аналитиками для премиум-клиентов',
-        ],
-      },
-    },
-    advantage: {
-      badge: 'КОНКУРЕНТНЫЕ ПРЕИМУЩЕСТВА',
-      title: 'Почему Numen Intelligence лидирует на рынке',
-      description: 'Наша уникальная комбинация передовых технологий, региональной экспертизы и проверенного послужного списка выделяет нас на рынке аналитики Центральной Азии.',
-      aiModule: {
-        title: 'Собственный модуль оценки рисков на ИИ',
-        accuracy: '89% точность прогнозов',
-        accuracyDesc: 'Проверено на 3+ годах региональных событий',
-        parameters: '120+ параметров риска',
-        parametersDesc: 'Комплексный многомерный анализ',
-        features: [
-          'Показатели политической стабильности и оценка режимных рисков',
-          'Прогнозирование экономической волатильности и модели валютных рисков',
-          'Предсказание социальных волнений через анализ настроений',
-          'Анализ трансграничных торговых потоков и оповещения о сбоях',
-          'Мониторинг энергетической безопасности и оценка рисков трубопроводов',
-          'Моделирование конфликтов водных ресурсов и экологических рисков',
-        ],
-      },
-      partnerships: {
-        title: 'Элитные академические и профессиональные партнерства',
-        description: 'Сотрудничество с ведущими мировыми институтами обеспечивает передовую методологию и авторитет.',
-        institutions: [
-          {
-            name: 'Гарвардский университет',
-            role: 'Экономическое моделирование и методология исследований',
-          },
-          {
-            name: 'MIT',
-            role: 'Разработка ИИ и архитектура машинного обучения',
-          },
-          {
-            name: 'Нобелевские лауреаты',
-            role: 'Экономический консультативный совет (2 нобелевских лауреата)',
-          },
-          {
-            name: 'Региональные университеты',
-            role: 'Местная экспертиза и сети разведки на местах',
-          },
-        ],
-      },
-      track: {
-        title: 'Проверенный послужной список',
-        stats: [
-          {
-            value: '250+',
-            label: 'Ежедневных аналитических дайджестов опубликовано',
-          },
-          {
-            value: '89%',
-            label: 'Точность прогнозов',
-          },
-          {
-            value: '50+',
-            label: 'Корпоративных клиентов обслужено',
-          },
-          {
-            value: '24/7',
-            label: 'Мониторинг в реальном времени',
-          },
-        ],
-      },
-    },
-    team: {
-      badge: 'НАША КОМАНДА',
-      title: 'Экспертное руководство и консультативный совет',
-      description: 'Наша команда объединяет десятилетия опыта в геополитическом анализе, региональной экспертизе и передовых технологиях для предоставления непревзойденной аналитики по Центральной Азии.',
-      advisoryTitle: 'Консультативный совет',
-      advisoryDescription: 'При поддержке выдающихся советников из Гарварда, MIT и нобелевских лауреатов по экономике',
-      institutions: ['Гарвардский университет', 'MIT', 'Нобелевские лауреаты', 'Бывшие политики'],
-      expertise: 'Экспертиза',
-      education: 'Образование',
-      members: [
-        {
-          name: 'Талгат Кабдыгали',
-          role: 'Генеральный директор, Сооснователь',
-          expertise: 'Политический анализ, Инвестиции в инфраструктуру',
-          education: 'Гарвардский колледж',
-        },
-        {
-          name: 'Айдынбек Мусса',
-          role: 'Технический директор, Сооснователь',
-          expertise: 'Приложения ИИ, Наука о данных, Машинное обучение',
-          education: 'Колумбийский университет',
-        },
-        {
-          name: 'Сагит Бакиров',
-          role: 'Сооснователь',
-          expertise: 'Геополитические риски, Энергетическая безопасность, Государственная политика',
-          education: 'Гарвардская школа Кеннеди',
-        },
-      ],
-    },
-    analysis: {
-      badge: 'ЦЕНТР АНАЛИТИКИ',
-      title: 'Анализ Центральной Азии и ежедневные дайджесты',
-      description: 'Аналитика в реальном времени, ежедневные дайджесты и углубленный анализ экономических трендов, геополитических событий, торговых потоков и стратегических инсайтов по региону Центральной Азии.',
-      filter: 'Фильтр по категории:',
-      categories: {
-        all: 'Все',
-        economics: 'Экономика',
-        trade: 'Торговля',
-        energy: 'Энергетика',
-        geopolitics: 'Геополитика',
-        environment: 'Экология',
-        technology: 'Технологии',
-      },
-      readMore: 'Читать далее',
-      stats: {
-        digests: 'Ежедневных дайджестов опубликовано',
-        accuracy: 'Точность прогнозов',
-        monitoring: 'Мониторинг в реальном времени',
-      },
-      subscribe: {
-        title: 'Подписаться на ежедневные аналитические брифинги',
-        description: 'Получайте кураторский анализ и важные события прямо на вашу почту каждое утро',
-        button: 'Подписаться',
-      },
-    },
-    investment: {
-      badge: 'ИНВЕСТИЦИОННАЯ ВОЗМОЖНОСТЬ',
-      title: 'Предложение посевного раунда инвестиций',
-      description: 'Присоединяйтесь к нам в революционизации аналитики Центральной Азии. Стратегическое посевное финансирование ускорит разработку платформы, расширит наши возможности ИИ и установит доминирование на рынке.',
-      allocation: {
-        title: 'Распределение капитала ($2М посевной раунд)',
-        items: [
-          {
-            percentage: '40%',
-            title: 'Разработка ИИ-платформы',
-            description: 'Улучшение моделей машинного обучения, расширение возможностей NLP, масштабирование инфраструктуры',
-          },
-          {
-            percentage: '30%',
-            title: 'Расширение команды',
-            description: 'Наём региональных аналитиков, специалистов по данным и старших инженеров',
-          },
-          {
-            percentage: '20%',
-            title: 'Развитие рынка',
-            description: 'Привлечение клиентов, стратегические партнерства, позиционирование бренда',
-          },
-          {
-            percentage: '10%',
-            title: 'Операции и юридические вопросы',
-            description: 'Создание офиса, правовая база, инфраструктура соответствия',
-          },
-        ],
-      },
-      revenue: {
-        title: 'Модель доходов и прогнозы роста',
-        streams: [
-          {
-            title: 'Уровни подписки',
-            items: [
-              'Базовый: $2,000/месяц - Ежедневные брифинги и отчеты',
-              'Профессиональный: $7,500/месяц - Полный доступ к платформе + поддержка аналитика',
-              'Корпоративный: $25,000/месяц - Индивидуальная аналитика + выделенная команда',
-            ],
-          },
-          {
-            title: 'Индивидуальный консалтинг',
-            items: [
-              'Комплексная проверка для сделок M&A',
-              'Страновые оценки рисков',
-              'Аналитика антикризисного реагирования',
-            ],
-          },
-          {
-            title: 'Лицензирование данных',
-            items: [
-              'API-доступ к собственным наборам данных',
-              'White-label аналитические продукты',
-            ],
-          },
-        ],
-        projections: {
-          title: 'Финансовые прогнозы',
-          year1: { revenue: '$500 тыс.', clients: '25' },
-          year2: { revenue: '$2.5 млн', clients: '100' },
-          year3: { revenue: '$8 млн', clients: '250' },
+        title: 'Превращаем неопределённость в стратегическое преимущество',
+        statement:
+          'Мы даём клиентам аналитику на основе ИИ, которая выходит за рамки традиционного анализа. Сводя воедино экономические показатели, политические события и общественные настроения, мы превращаем данные о регионе в практические выводы для стратегических решений на рынках Центральной Азии.',
+        visionTitle: 'Видение',
+        vision:
+          'Стать ведущей аналитической платформой по Центральной Азии, которой доверяют мировые лидеры при принятии важнейших решений в одном из самых динамичных развивающихся регионов мира.',
+        valuesTitle: 'Наши ценности',
+        values: {
+          precision: { name: 'Точность', description: 'Безупречная точность в каждом анализе.' },
+          innovation: { name: 'Инновации', description: 'Передовые методы ИИ в геополитической аналитике.' },
+          integrity: { name: 'Честность', description: 'Объективные и беспристрастные выводы без политического влияния.' },
+          expertise: { name: 'Экспертиза', description: 'Глубокое знание региона в сочетании с технологическим мастерством.' },
         },
       },
-      investor: {
-        title: 'Преимущества для инвесторов',
-        items: [
-          'Ранний доступ к быстрорастущему сектору аналитики развивающихся рынков',
-          'Собственная технология ИИ с защищаемым конкурентным преимуществом',
-          'Установленные отношения с элитными академическими институтами',
-          'Преимущество первопроходца на недостаточно обслуживаемом рынке Центральной Азии',
-          'Четкий путь к прибыльности с моделью регулярных доходов',
-          'Потенциальные цели для стратегического приобретения (крупные аналитические фирмы, консалтинг)',
-        ],
-      },
     },
-    vision: {
-      badge: 'ВИДЕНИЕ 2028',
-      title: 'Строим будущее геополитической аналитики',
-      description: 'Наша дорожная карта превращает Numen Intelligence в незаменимую платформу для стратегического принятия решений в Центральной Азии.',
-      milestones: [
-        {
-          year: '2025-2026',
-          title: 'Совершенство платформы',
-          items: [
-            'Запуск полнофункциональных веб- и мобильных платформ',
-            'Достижение 100 корпоративных клиентов в финансах, энергетике и государственном секторе',
-            'Расширение охвата на все пять стран Центральной Азии',
-            'Установление партнерств с крупными финансовыми институтами',
-          ],
-        },
-        {
-          year: '2026-2027',
-          title: 'Региональное доминирование',
-          items: [
-            'Стать признанным лидером в аналитике Центральной Азии',
-            '250+ клиентов, включая компании Fortune 500',
-            'Открытие офисов в Алматы, Ташкенте и Астане',
-            'Запуск специализированных отраслевых направлений (энергетика, горнодобыча, инфраструктура)',
-          ],
-        },
-        {
-          year: '2027-2028',
-          title: 'Глобальная экспансия',
-          items: [
-            'Расширение охвата на Кавказский регион и Монголию',
-            'Стратегические партнерства с международными аналитическими фирмами',
-            'Раунд финансирования серии B ($15-20 млн) для географической экспансии',
-            'Позиционирование для стратегического приобретения или IPO',
-          ],
-        },
-      ],
-      longTerm: {
-        title: 'Долгосрочные стратегические цели',
-        items: [
-          'Установить Numen как глобальный стандарт аналитики развивающихся рынков',
-          'Разработать прогностические возможности для глобальных товарных рынков',
-          'Создать самую полную базу данных по политической экономике Центральной Азии',
-          'Построить технологическую платформу, лицензируемую другим региональным поставщикам аналитики',
-        ],
-      },
-    },
-    conclusion: {
-      badge: 'ВОЗМОЖНОСТЬ',
-      title: 'Центральная Азия на историческом переломе',
-      description: 'Сочетание инициативы "Пояс и путь" Китая, эволюционирующего влияния России, огромных энергетических ресурсов и растущего геополитического значения делает Центральную Азию одним из самых критически важных, но наименее понятных регионов мира.',
-      why: {
-        title: 'Почему Центральная Азия важна сейчас',
-        items: [
-          'Стратегический коридор между Европой и Азией с инвестициями в инфраструктуру более $1 трлн',
-          'Огромные неиспользованные энергетические ресурсы (нефть, газ, уран, редкоземельные минералы)',
-          'Население 75 миллионов с быстрорастущими потребительскими рынками',
-          'Усиливающаяся геополитическая конкуренция между Китаем, Россией, США и ЕС',
-          'Критическая роль в глобальных цепочках поставок и энергетической безопасности',
-        ],
-      },
-      gap: {
-        title: 'Аналитический разрыв',
-        description: 'Несмотря на свою важность, Центральная Азия остается крайне недостаточно обслуживаемой существующими аналитическими провайдерами. Традиционным фирмам не хватает региональной экспертизы и технологической утонченности. Местным аналитикам не хватает глобальных стандартов и возможностей ИИ.',
-      },
-      solution: {
-        title: 'Numen Intelligence: Решение',
-        description: 'Мы преодолеваем этот разрыв уникальной комбинацией передового ИИ, глубокой региональной экспертизы и партнерств мирового класса с академическими институтами. Наша платформа предоставляет точную, практическую аналитику, которая нужна предприятиям и правительствам для навигации в сложности Центральной Азии.',
-      },
-      call: {
-        title: 'Присоединяйтесь к нам в формировании будущего',
-        description: 'Это редкая возможность инвестировать в быстрорастущую аналитическую платформу, обращающуюся к массивному недостаточно обслуживаемому рынку. С проверенной технологией, элитными партнерствами и сильной командой основателей, Numen Intelligence позиционирован для доминирования в стратегической аналитике Центральной Азии.',
-        contact: 'Свяжитесь с нами',
-        contactDescription: 'По вопросам инвестиций и партнерских возможностей',
-      },
+    footer: {
+      tagline: 'Стратегическая аналитическая компания для Евразии',
+      whatWeDo: 'Что мы делаем',
+      company: 'Компания',
+      follow: 'Подписывайтесь',
     },
     article: {
-      backButton: 'Вернуться в центр аналитики',
-      author: 'Автор',
-      readTime: 'чтение',
+      loading: 'Загрузка…',
+      notFound: 'Статья не найдена. Возможно, она была удалена.',
+      loadError: 'Не удалось загрузить статью. Попробуйте позже.',
+      backButton: 'Назад к аналитике',
       share: 'Поделиться',
+      linkCopied: 'Ссылка скопирована',
       tags: 'Теги',
-      readMoreArticles: 'Читать больше статей',
-      moreTitle: 'Больше от Numen Intelligence',
-      moreDescription: 'Исследуйте наш комплексный анализ и ежедневные дайджесты, охватывающие экономические тренды, геополитические события и стратегические инсайты Центральной Азии.',
-      viewAll: 'Посмотреть все статьи',
+      moreTitle: 'Другие материалы Numen Analytics',
+      moreDescription:
+        'Аналитика и ежедневные дайджесты об экономических тенденциях, геополитических событиях и стратегических сдвигах в Центральной Азии.',
+      viewAll: 'Все статьи',
+    },
+    labels: {
+      types: {
+        Article: 'Статья',
+        'Daily Digest': 'Ежедневный дайджест',
+      },
+      categories: {
+        Economics: 'Экономика',
+        Trade: 'Торговля',
+        Energy: 'Энергетика',
+        Geopolitics: 'Геополитика',
+        Environment: 'Экология',
+        Technology: 'Технологии',
+      },
+      readTime: '{n} мин чтения',
     },
   },
 };

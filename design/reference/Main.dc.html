@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Numen Analytics — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;color:#2A0E13;font-family:'Cormorant Garamond',Garamond,'Times New Roman',serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#6B0F1C}
+a:hover{color:#3F0911}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid #6B0F1C;outline-offset:3px}
+.on-dark :focus-visible{outline-color:#FFFFFF}
+.btn{transition:background-color .15s ease,color .15s ease}
+.btn:hover{background:#3F0911!important;color:#FFFFFF!important}
+.tlink{text-decoration-thickness:1px;text-underline-offset:6px}
+.tlink:hover{color:#3F0911!important;text-decoration-thickness:2px}
+.navlink:hover{color:#6B0F1C!important}
+.an-link:hover{color:#6B0F1C!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:5px}
+.foot-link:hover{color:#FFFFFF!important}
+.menu-btn{display:none!important}
+@media (max-width:1120px){.nav-links,.nav-cta{display:none!important}.menu-btn{display:inline-flex!important}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,46vw,660px) minmax(0,1fr);column-gap:clamp(16px,2.2vw,36px);align-items:center}
+.hero-l{grid-column:1;grid-row:1;text-align:right;position:relative;z-index:2}
+.hero-inst{grid-column:2;grid-row:1}
+.hero-r{grid-column:3;grid-row:1;position:relative;z-index:2}
+.hero-read{grid-column:1 / -1;grid-row:2}
+@media (max-width:900px){
+.hero-grid{display:flex;flex-direction:column;align-items:stretch}
+.hero-l,.hero-r{display:contents;text-align:left}
+.hero-inst{max-width:560px;margin-left:auto;margin-right:auto;margin-top:12px}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}
+}
+.inst-bg *{fill:none;stroke:#EEE2E4;stroke-width:1px;vector-effect:non-scaling-stroke}
+.inst-fg .ring{fill:none;stroke:#6B0F1C;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.inst-fg .needle,.inst-fg .dot{fill:#6B0F1C}
+.inst-fg .tick{stroke:#6B0F1C;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.inst-fg .sight{fill:none;stroke:#6B0F1C;stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.inst-fg .card{font-family:Inter,system-ui,sans-serif;font-size:18px;font-weight:600;letter-spacing:4.5px;fill:#6B0F1C}
+.inst-fg .card-end{text-anchor:end}
+@media (max-width:900px){.inst-fg .card{display:none}}
+.chip{appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1.5px solid transparent;border-radius:0;padding:10px 2px;min-height:44px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;color:#765A5F;cursor:pointer;transition:color .15s ease,border-color .15s ease}
+.chip:hover{color:#6B0F1C}
+.chip.is-on{color:#6B0F1C;border-bottom-color:#6B0F1C}
+.tab{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:#FFFFFF;border:1px solid #DCC9CD;border-radius:999px;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:500;color:#2A0E13;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.tab:hover{border-color:#6B0F1C}
+.tab .tab-n{font-size:12px;color:#765A5F;font-variant-numeric:tabular-nums}
+.tab.is-on{background:#6B0F1C;border-color:#6B0F1C;color:#FFFFFF}
+.tab.is-on .tab-n{color:#EAD3D7}
+.svc{display:grid;grid-template-columns:76px minmax(0,4.2fr) minmax(0,3fr) minmax(0,6fr);column-gap:clamp(16px,2.5vw,40px);row-gap:10px;align-items:baseline;padding:clamp(28px,3vw,44px) 0;border-top:1px solid rgba(255,255,255,0.24)}
+.svc:last-child{border-bottom:1px solid rgba(255,255,255,0.24)}
+@media (max-width:860px){.svc{grid-template-columns:44px minmax(0,1fr)}.svc>*:nth-child(n+3){grid-column:2}}
+.art-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 20px;align-items:baseline}
+@media (max-width:560px){.art-row{grid-template-columns:minmax(0,1fr)}}
+.mono path{fill:none;stroke:#6B0F1C;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.mono text{font-family:'Cormorant Garamond',Garamond,serif;font-size:34px;font-weight:600;fill:#6B0F1C;text-anchor:middle;dominant-baseline:central}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;color:#2A0E13}
+.field input,.field select,.field textarea{font-family:Inter,system-ui,sans-serif;font-size:16px;color:#2A0E13;background:#FFFFFF;border:0;border-bottom:1px solid #BFA6AB;border-radius:0;padding:10px 0 12px;outline:none;width:100%;box-sizing:border-box}
+.field select{cursor:pointer}
+.field textarea{resize:vertical;min-height:112px;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom:2px solid #6B0F1C;padding-bottom:11px}
+.field [aria-invalid="true"]{border-bottom:2px solid #A3132B;padding-bottom:11px}
+.err{margin:0;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#A3132B}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</helmet>
+<div id="top" style="background: #FFFFFF; color: #2A0E13; overflow-x: hidden">
+
+<header style="position: relative; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #F0E6E8">
+<div style="max-width: 1360px; margin: 0 auto; padding: 16px clamp(20px, 4vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" aria-label="Numen Analytics, home" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #6B0F1C; flex-shrink: 0">
+<img src="/_blob/c37fc634f1470c9f71b3437f8dfa26b5" alt="" width="46" height="46" style="width: 46px; height: 46px; display: block">
+<span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.38em; white-space: nowrap">NUMEN ANALYTICS</span>
+</a>
+<nav class="nav-links" aria-label="Primary" style="display: flex; align-items: center; gap: clamp(20px, 2.2vw, 36px); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500">
+<a href="#platform" class="navlink" style="color: #2A0E13; text-decoration: none">Platform</a>
+<a href="#forecasting" class="navlink" style="color: #2A0E13; text-decoration: none">Forecasting</a>
+<a href="#advisory" class="navlink" style="color: #2A0E13; text-decoration: none">Advisory</a>
+<a href="#analysis" class="navlink" style="color: #2A0E13; text-decoration: none">Analysis</a>
+<a href="#team" class="navlink" style="color: #2A0E13; text-decoration: none">Team</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 20px">
+<div aria-label="Language" style="display: flex; align-items: center; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.06em">
+<span aria-current="true" style="color: #6B0F1C; border-bottom: 1.5px solid #6B0F1C; padding-bottom: 2px">EN</span>
+<a href="#top" lang="ru" class="navlink" style="color: #765A5F; text-decoration: none; padding-bottom: 2px">RU</a>
+</div>
+<a href="#briefing" class="btn nav-cta" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; background: #6B0F1C; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 2px; white-space: nowrap">Request a briefing</a>
+<button type="button" class="menu-btn" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="mobile-menu" style="align-items: center; min-height: 44px; padding: 0 16px; background: #FFFFFF; color: #6B0F1C; border: 1px solid #6B0F1C; border-radius: 2px; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{ menuLabel }}</button>
+</div>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav id="mobile-menu" aria-label="Menu" style="border-top: 1px solid #F0E6E8; padding: 8px clamp(20px, 4vw, 64px) 24px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 500">
+<a href="#platform" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Platform</a>
+<a href="#forecasting" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Forecasting</a>
+<a href="#advisory" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Advisory</a>
+<a href="#analysis" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Analysis</a>
+<a href="#team" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Team</a>
+<a href="#briefing" onClick="{{ closeMenu }}" class="btn" style="margin-top: 20px; display: flex; align-items: center; justify-content: center; min-height: 50px; background: #6B0F1C; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 2px">Request a briefing</a>
+</nav>
+</sc-if>
+</header>
+
+<section aria-labelledby="hero-title" style="position: relative; overflow: hidden; background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(8px, 1.5vw, 24px) clamp(20px, 4vw, 64px) clamp(56px, 5.5vw, 96px)">
+<div class="hero-grid">
+
+<div class="hero-l">
+<h1 id="hero-title" class="o1" style="margin: 0; font-weight: 600; font-size: clamp(36px, 3.6vw, 56px); line-height: 1.02; letter-spacing: -0.005em; color: #6B0F1C; font-feature-settings: 'liga' 1, 'dlig' 1">
+<span style="display: block">The Strategic</span>
+<span style="display: block">Analytics</span>
+<span style="display: block">Company</span>
+<span class="sr-only"> for Eurasia</span>
+</h1>
+<p class="o3" style="margin: 28px 0 0; font-style: italic; font-weight: 500; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.35; color: #2A0E13">We don’t just explain what happened.</p>
+</div>
+
+<div class="hero-inst o6" style="position: relative; width: 100%; aspect-ratio: 1 / 1">
+<svg class="inst-bg" viewBox="0 0 1000 1000" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<circle cx="500" cy="500" r="470"></circle>
+<circle cx="500" cy="500" r="650"></circle>
+<circle cx="500" cy="500" r="880"></circle>
+<circle cx="500" cy="500" r="1140"></circle>
+<line x1="-3200" y1="500" x2="4200" y2="500"></line>
+<line x1="500" y1="-900" x2="500" y2="1900"></line>
+<line x1="-1400" y1="-1400" x2="2400" y2="2400"></line>
+<line x1="-1400" y1="2400" x2="2400" y2="-1400"></line>
+</svg>
+<canvas ref="{{ setCanvas }}" role="img" aria-label="A dotted globe centred on Eurasia. It turns to each regional capital in turn. Drag to rotate it." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<svg class="inst-fg" viewBox="0 0 1000 1000" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none">
+<path class="ring" d="M880.55 466.71 A382 382 0 0 0 119.45 466.71"></path>
+<path class="ring" d="M880.55 533.29 A382 382 0 0 1 119.45 533.29"></path>
+<polygon class="needle" points="1000,500 908,496.6 902,492.6 876,500 902,507.4 908,503.4"></polygon>
+<polygon class="needle" points="0,500 92,496.6 98,492.6 124,500 98,507.4 92,503.4"></polygon>
+<circle class="dot" cx="500" cy="62" r="8"></circle>
+<circle class="dot" cx="500" cy="938" r="8"></circle>
+<line class="tick" x1="500" y1="0" x2="500" y2="36"></line>
+<line class="tick" x1="500" y1="964" x2="500" y2="1000"></line>
+<circle class="sight" cx="500" cy="500" r="17"></circle>
+<line class="sight" x1="500" y1="469" x2="500" y2="482"></line>
+<line class="sight" x1="500" y1="518" x2="500" y2="531"></line>
+<line class="sight" x1="469" y1="500" x2="482" y2="500"></line>
+<line class="sight" x1="518" y1="500" x2="531" y2="500"></line>
+<text class="card" x="522" y="68">FORESIGHT</text>
+<text class="card card-end" x="1000" y="476">SIGNALS</text>
+<text class="card" x="522" y="944">SCENARIOS</text>
+<text class="card" x="0" y="476">RISK</text>
+</svg>
+</div>
+
+<div class="hero-r">
+<p class="o2" aria-hidden="true" style="margin: 0; font-style: italic; font-weight: 500; font-size: clamp(56px, 6.2vw, 96px); line-height: 0.9; letter-spacing: -0.01em; color: #6B0F1C">for Eurasia</p>
+<p class="o4" style="margin: 28px 0 0; font-style: italic; font-weight: 500; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.35; color: #2A0E13">We identify what happens next.</p>
+<div class="o5" style="margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
+<a href="#briefing" class="btn" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; background: #6B0F1C; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 2px; white-space: nowrap">Request a briefing</a>
+<a href="#analysis" class="tlink" style="font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #6B0F1C; text-decoration: underline; white-space: nowrap">Read the analysis</a>
+</div>
+</div>
+
+<div class="hero-read o7" style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: clamp(14px, 1.6vw, 24px)">
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 16px; text-align: center">
+<span style="font-family: Inter, system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: #765A5F">IN FOCUS</span>
+<span style="font-size: 26px; font-weight: 600; line-height: 1.2; color: #6B0F1C">{{ focusName }}, {{ focusCountry }}</span>
+<span style="font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: #2A0E13; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; white-space: nowrap">{{ focusLat }}   {{ focusLon }}</span>
+</p>
+<div role="group" aria-label="Focus the globe on a capital" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; max-width: 920px">
+<sc-for list="{{ cities }}" as="c" hint-placeholder-count="9">
+<button type="button" class="{{ c.cls }}" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.name }}</button>
+</sc-for>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="what-we-do" class="on-dark" aria-labelledby="wwd-title" style="position: relative; background: #6B0F1C; color: #FFFFFF; clip-path: polygon(0 clamp(40px, 7vw, 120px), 100% 0, 100% 100%, 0 100%)">
+<div style="max-width: 1360px; margin: 0 auto; padding: calc(clamp(40px, 7vw, 120px) + clamp(56px, 6vw, 96px)) clamp(20px, 4vw, 64px) clamp(72px, 8vw, 128px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px">
+<h2 id="wwd-title" style="margin: 0; flex: 1 1 420px; font-weight: 600; font-size: clamp(40px, 4.6vw, 72px); line-height: 1; color: #FFFFFF">From signal to decision</h2>
+<p style="margin: 0; flex: 1 1 340px; max-width: 540px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; font-weight: 500; color: #EAD3D7">Three disciplines, one chain of reasoning. Each step feeds the next, so a recommendation can always be traced back to the evidence behind it.</p>
+</div>
+<ol style="list-style: none; margin: clamp(48px, 5vw, 80px) 0 0; padding: 0">
+<li id="platform" class="svc">
+<span style="font-style: italic; font-weight: 500; font-size: clamp(26px, 2.2vw, 34px); color: #D7ADB4">01</span>
+<h3 style="margin: 0; font-weight: 600; font-size: clamp(40px, 4.4vw, 68px); line-height: 1; color: #FFFFFF">Platform</h3>
+<p style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.24em; line-height: 1.6; color: #FFFFFF">AI SIGNAL DETECTION</p>
+<p style="margin: 0; font-size: clamp(19px, 1.45vw, 22px); line-height: 1.45; font-weight: 500; color: #EAD3D7">Models that monitor regional press, official statements, and trade and market data, then flag the shifts worth an analyst’s attention.</p>
+</li>
+<li id="forecasting" class="svc">
+<span style="font-style: italic; font-weight: 500; font-size: clamp(26px, 2.2vw, 34px); color: #D7ADB4">02</span>
+<h3 style="margin: 0; font-weight: 600; font-size: clamp(40px, 4.4vw, 68px); line-height: 1; color: #FFFFFF">Forecasting</h3>
+<p style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.24em; line-height: 1.6; color: #FFFFFF">SCENARIOS &amp; FORESIGHT</p>
+<p style="margin: 0; font-size: clamp(19px, 1.45vw, 22px); line-height: 1.45; font-weight: 500; color: #EAD3D7">Signals become explicit scenarios, each with its assumptions and likelihood stated, and revisited as new evidence comes in.</p>
+</li>
+<li id="advisory" class="svc">
+<span style="font-style: italic; font-weight: 500; font-size: clamp(26px, 2.2vw, 34px); color: #D7ADB4">03</span>
+<h3 style="margin: 0; font-weight: 600; font-size: clamp(40px, 4.4vw, 68px); line-height: 1; color: #FFFFFF">Advisory</h3>
+<p style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.24em; line-height: 1.6; color: #FFFFFF">DECISION ADVANTAGE</p>
+<p style="margin: 0; font-size: clamp(19px, 1.45vw, 22px); line-height: 1.45; font-weight: 500; color: #EAD3D7">Briefings and tailored analysis for investors, companies and public institutions with decisions to make in the region.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="analysis" aria-labelledby="analysis-title" style="background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(80px, 8.5vw, 136px) clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+<div style="flex: 1 1 420px; max-width: 640px">
+<h2 id="analysis-title" style="margin: 0; font-weight: 600; font-size: clamp(40px, 4.6vw, 72px); line-height: 1; color: #6B0F1C">Latest analysis</h2>
+<p style="margin: 18px 0 0; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; font-weight: 500; color: #2A0E13">Commentary on Central Asia and the wider region from the Numen team.</p>
+</div>
+<div role="group" aria-label="Filter analysis by topic" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+<button type="button" class="{{ f.cls }}" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}">{{ f.label }}<span class="tab-n">{{ f.count }}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(36px, 4.5vw, 80px); align-items: start">
+<article style="border-top: 2px solid #6B0F1C; padding-top: 28px">
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #765A5F"><span>{{ featured.type }}</span><span>{{ featured.category }}</span></p>
+<h3 style="margin: 16px 0 0; font-weight: 600; font-size: clamp(32px, 3.1vw, 48px); line-height: 1.06"><a href="{{ featured.href }}" class="an-link" style="color: #2A0E13; text-decoration: none">{{ featured.title }}</a></h3>
+<p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #765A5F"><span>{{ featured.date }}</span><span>{{ featured.readTime }}</span><span>Talgat Kabdygali</span></p>
+<p style="margin: 28px 0 0"><a href="{{ featured.href }}" class="tlink" style="font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #6B0F1C; text-decoration: underline">Read the article</a></p>
+</article>
+<sc-if value="{{ hasRest }}" hint-placeholder-val="{{ true }}">
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #E8DCDE">
+<sc-for list="{{ rest }}" as="a" hint-placeholder-count="6">
+<li class="art-row" style="padding: 22px 0; border-bottom: 1px solid #E8DCDE">
+<span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #765A5F; font-variant-numeric: tabular-nums; white-space: nowrap">{{ a.date }}</span>
+<div>
+<a href="{{ a.href }}" class="an-link" style="font-size: clamp(21px, 1.65vw, 25px); font-weight: 600; line-height: 1.2; color: #2A0E13; text-decoration: none">{{ a.title }}</a>
+<p style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #765A5F"><span>{{ a.type }}</span><span>{{ a.category }}</span><span>{{ a.readTime }}</span></p>
+</div>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="team" aria-labelledby="team-title" style="background: #F8F3F4">
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(80px, 8.5vw, 136px) clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 64px">
+<h2 id="team-title" style="margin: 0; flex: 1 1 360px; font-weight: 600; font-size: clamp(40px, 4.6vw, 72px); line-height: 1; color: #6B0F1C">The team</h2>
+<p style="margin: 0; flex: 1 1 340px; max-width: 540px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; font-weight: 500; color: #2A0E13">Founders with backgrounds in political analysis, infrastructure investment, energy security and machine learning.</p>
+</div>
+<ul style="list-style: none; margin: clamp(44px, 4.5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(36px, 3.5vw, 56px)">
+<li style="border-top: 1px solid #6B0F1C; padding-top: 32px; display: flex; flex-direction: column">
+<svg class="mono" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">
+<path d="M95.83 45.99 A46 46 0 0 0 4.17 45.99"></path>
+<path d="M95.83 54.01 A46 46 0 0 1 4.17 54.01"></path>
+<text x="50" y="51">TK</text>
+</svg>
+<h3 style="margin: 26px 0 0; font-weight: 600; font-size: 32px; line-height: 1.1; color: #2A0E13">Talgat Kabdygali</h3>
+<p style="margin: 8px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; color: #6B0F1C">CEO and Co-Founder</p>
+<p style="margin: 18px 0 0; font-size: 21px; font-style: italic; font-weight: 500; line-height: 1.4; color: #2A0E13">Political analysis and infrastructure investment</p>
+<p style="margin: 10px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #765A5F">Harvard College</p>
+<div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #E3D3D6; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500">
+<a href="mailto:kabdygali@numenint.com" class="tlink" style="color: #6B0F1C; text-decoration: underline">kabdygali@numenint.com</a>
+<a href="https://www.linkedin.com/in/talgat-kabdygali-820895195/" class="tlink" style="color: #6B0F1C; text-decoration: underline">LinkedIn</a>
+</div>
+</li>
+<li style="border-top: 1px solid #6B0F1C; padding-top: 32px; display: flex; flex-direction: column">
+<svg class="mono" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">
+<path d="M95.83 45.99 A46 46 0 0 0 4.17 45.99"></path>
+<path d="M95.83 54.01 A46 46 0 0 1 4.17 54.01"></path>
+<text x="50" y="51">AM</text>
+</svg>
+<h3 style="margin: 26px 0 0; font-weight: 600; font-size: 32px; line-height: 1.1; color: #2A0E13">Aidynbek Mussa</h3>
+<p style="margin: 8px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; color: #6B0F1C">CTO and Co-Founder</p>
+<p style="margin: 18px 0 0; font-size: 21px; font-style: italic; font-weight: 500; line-height: 1.4; color: #2A0E13">AI applications, data science and machine learning</p>
+<p style="margin: 10px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #765A5F">Columbia University</p>
+<div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #E3D3D6; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500">
+<a href="mailto:mussa@numenint.com" class="tlink" style="color: #6B0F1C; text-decoration: underline">mussa@numenint.com</a>
+<a href="https://www.linkedin.com/in/aidynbekmussa/" class="tlink" style="color: #6B0F1C; text-decoration: underline">LinkedIn</a>
+</div>
+</li>
+<li style="border-top: 1px solid #6B0F1C; padding-top: 32px; display: flex; flex-direction: column">
+<svg class="mono" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">
+<path d="M95.83 45.99 A46 46 0 0 0 4.17 45.99"></path>
+<path d="M95.83 54.01 A46 46 0 0 1 4.17 54.01"></path>
+<text x="50" y="51">SB</text>
+</svg>
+<h3 style="margin: 26px 0 0; font-weight: 600; font-size: 32px; line-height: 1.1; color: #2A0E13">Sagit Bakirov</h3>
+<p style="margin: 8px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; color: #6B0F1C">Co-Founder</p>
+<p style="margin: 18px 0 0; font-size: 21px; font-style: italic; font-weight: 500; line-height: 1.4; color: #2A0E13">Geopolitical risk, energy security and public policy</p>
+<p style="margin: 10px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #765A5F">Harvard Kennedy School</p>
+<div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #E3D3D6; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500">
+<a href="mailto:bakirov@numenint.com" class="tlink" style="color: #6B0F1C; text-decoration: underline">bakirov@numenint.com</a>
+<a href="https://www.linkedin.com/in/sagitbakirov/" class="tlink" style="color: #6B0F1C; text-decoration: underline">LinkedIn</a>
+</div>
+</li>
+</ul>
+</div>
+</section>
+
+<section id="briefing" aria-labelledby="briefing-title" style="background: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(80px, 8.5vw, 136px) clamp(20px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: clamp(44px, 6vw, 120px); align-items: start">
+<div>
+<h2 id="briefing-title" style="margin: 0; font-weight: 600; font-size: clamp(40px, 4.6vw, 72px); line-height: 1; color: #6B0F1C">Request a briefing</h2>
+<p style="margin: 22px 0 0; max-width: 520px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; font-weight: 500; color: #2A0E13">Tell us what you are deciding and which countries it touches, and we will reply with how we can help.</p>
+<p style="margin: 22px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.6; color: #765A5F">Prefer email? Write to <a href="mailto:kabdygali@numenint.com" class="tlink" style="color: #6B0F1C; text-decoration: underline">kabdygali@numenint.com</a></p>
+</div>
+<div>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<div role="form" aria-labelledby="briefing-title" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px">
+<div class="field">
+<label for="f-name">Name</label>
+<input id="f-name" type="text" ref="{{ refName }}" aria-invalid="{{ nameError }}">
+<sc-if value="{{ nameError }}" hint-placeholder-val="{{ false }}"><p class="err">Enter your name so we know who to reply to.</p></sc-if>
+</div>
+<div class="field">
+<label for="f-org">Organization</label>
+<input id="f-org" type="text" ref="{{ refOrg }}">
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px">
+<div class="field">
+<label for="f-email">Work email</label>
+<input id="f-email" type="email" ref="{{ refEmail }}" aria-invalid="{{ emailError }}">
+<sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}"><p class="err">Enter an email address like name@company.com.</p></sc-if>
+</div>
+<div class="field">
+<label for="f-region">Region of interest</label>
+<select id="f-region" ref="{{ refRegion }}">
+<option>Central Asia</option>
+<option>South Caucasus</option>
+<option>Mongolia</option>
+<option>Wider Eurasia</option>
+</select>
+</div>
+</div>
+<div class="field">
+<label for="f-msg">What are you deciding?</label>
+<textarea id="f-msg" rows="4" ref="{{ refMsg }}"></textarea>
+</div>
+<div>
+<button type="button" class="btn" onClick="{{ submit }}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #6B0F1C; color: #FFFFFF; border: 0; border-radius: 2px; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Request a briefing</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="border-top: 2px solid #6B0F1C; padding-top: 28px">
+<p style="margin: 0; font-weight: 600; font-size: 40px; line-height: 1.05; color: #6B0F1C">Request sent</p>
+<p style="margin: 16px 0 0; font-size: 22px; line-height: 1.5; font-weight: 500; color: #2A0E13">Thank you, {{ sentName }}. We will reply to {{ sentEmail }}.</p>
+<button type="button" onClick="{{ again }}" class="tlink" style="margin-top: 24px; padding: 0; min-height: 44px; background: none; border: 0; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #6B0F1C; text-decoration: underline; cursor: pointer">Send another request</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<footer class="on-dark" style="background: #3F0911; color: #EAD3D7">
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 6vw, 96px) clamp(20px, 4vw, 64px) 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px 40px">
+<div style="flex: 2 1 340px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<img src="/_blob/221782f70f2e0aa3b7eacb0f6e424b51" alt="" width="104" height="98" style="width: 104px; height: auto; display: block">
+<p style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.38em; color: #FFFFFF">NUMEN ANALYTICS</p>
+<p style="margin: 0; font-size: 24px; font-style: italic; font-weight: 500; line-height: 1.3; color: #EAD3D7">The Strategic Analytics Company for Eurasia</p>
+</div>
+<nav aria-label="What we do" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D7ADB4">What we do</p>
+<a href="#platform" class="foot-link" style="color: #EAD3D7; text-decoration: none">Platform</a>
+<a href="#forecasting" class="foot-link" style="color: #EAD3D7; text-decoration: none">Forecasting</a>
+<a href="#advisory" class="foot-link" style="color: #EAD3D7; text-decoration: none">Advisory</a>
+</nav>
+<nav aria-label="Company" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D7ADB4">Company</p>
+<a href="#analysis" class="foot-link" style="color: #EAD3D7; text-decoration: none">Analysis</a>
+<a href="#team" class="foot-link" style="color: #EAD3D7; text-decoration: none">Team</a>
+<a href="#briefing" class="foot-link" style="color: #EAD3D7; text-decoration: none">Request a briefing</a>
+</nav>
+<nav aria-label="Follow" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D7ADB4">Follow</p>
+<a href="https://www.instagram.com/numen_intel/" class="foot-link" style="color: #EAD3D7; text-decoration: none">Instagram</a>
+</nav>
+</div>
+<div style="margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(234, 211, 215, 0.22); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #D7ADB4">
+<span>© 2026 Numen Analytics</span>
+<span>numenint.com</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"autoScan":{"editor":"boolean","default":true,"section":"Globe"},"showCorridors":{"editor":"boolean","default":true,"section":"Globe"},"$preview":{"width":1440,"height":5300}}'>
+class Component extends DCLogic {
+  cityData() {
+    return [
+      { id: 'astana', name: 'Astana', country: 'Kazakhstan', lat: 51.17, lon: 71.43, scan: true },
+      { id: 'tashkent', name: 'Tashkent', country: 'Uzbekistan', lat: 41.3, lon: 69.24, scan: true },
+      { id: 'bishkek', name: 'Bishkek', country: 'Kyrgyzstan', lat: 42.87, lon: 74.59, scan: true },
+      { id: 'dushanbe', name: 'Dushanbe', country: 'Tajikistan', lat: 38.56, lon: 68.77, scan: true },
+      { id: 'ashgabat', name: 'Ashgabat', country: 'Turkmenistan', lat: 37.96, lon: 58.33, scan: true },
+      { id: 'baku', name: 'Baku', country: 'Azerbaijan', lat: 40.41, lon: 49.87, scan: true },
+      { id: 'tbilisi', name: 'Tbilisi', country: 'Georgia', lat: 41.72, lon: 44.79, scan: true },
+      { id: 'yerevan', name: 'Yerevan', country: 'Armenia', lat: 40.18, lon: 44.51, scan: true },
+      { id: 'ulaanbaatar', name: 'Ulaanbaatar', country: 'Mongolia', lat: 47.89, lon: 106.91, scan: true },
+      { id: 'almaty', name: 'Almaty', country: 'Kazakhstan', lat: 43.24, lon: 76.89 },
+      { id: 'moscow', name: 'Moscow', country: 'Russia', lat: 55.76, lon: 37.62 },
+      { id: 'beijing', name: 'Beijing', country: 'China', lat: 39.9, lon: 116.41 },
+      { id: 'istanbul', name: 'Istanbul', country: 'Türkiye', lat: 41.01, lon: 28.98 },
+      { id: 'tehran', name: 'Tehran', country: 'Iran', lat: 35.69, lon: 51.39 },
+      { id: 'urumqi', name: 'Ürümqi', country: 'China', lat: 43.83, lon: 87.62 },
+      { id: 'aktau', name: 'Aktau', country: 'Kazakhstan', lat: 43.65, lon: 51.17 }
+    ];
+  }
+
+  arcData() {
+    return [['beijing', 'urumqi'], ['urumqi', 'almaty'], ['almaty', 'aktau'], ['aktau', 'baku'], ['baku', 'tbilisi'], ['tbilisi', 'istanbul'], ['astana', 'almaty'], ['tashkent', 'almaty'], ['ashgabat', 'baku'], ['ulaanbaatar', 'beijing'], ['astana', 'moscow']];
+  }
+
+  articleData() {
+    return [
+      { id: 5, type: 'Article', category: 'Geopolitics', date: '2025-12-03', readTime: '10 min read', title: 'Central Asian States Approve Azerbaijan’s New Status in Regional Cooperation' },
+      { id: 6, type: 'Article', category: 'Geopolitics', date: '2025-10-20', readTime: '14 min read', title: 'C5+1 and U.S. Strategy in Central Asia: Why Congress Wants a Leaders’ Summit in 2025' },
+      { id: 7, type: 'Article', category: 'Technology', date: '2025-09-01', readTime: '8 min read', title: 'Kazakhstan’s Course Toward Democratic Renewal in the Age of AI' },
+      { id: 3, type: 'Article', category: 'Geopolitics', date: '2024-10-08', readTime: '12 min read', title: 'Pan-regions and the New World Order: Central Asian Renaissance' },
+      { id: 4, type: 'Article', category: 'Geopolitics', date: '2024-10-08', readTime: '12 min read', title: '7th Consultative Meeting of Central Asian Heads of State Held in Tashkent: A New Stage of Regional Integration and Key Agreements Announced' },
+      { id: 1, type: 'Daily Digest', category: 'Geopolitics', date: '2024-09-30', readTime: '4 min read', title: 'The Ferghana Valley: Navigating Complex Challenges in Central Asia' },
+      { id: 2, type: 'Article', category: 'Geopolitics', date: '2024-09-17', readTime: '3 min read', title: 'The Role of the USA in Water Resource Management in Central Asia' }
+    ];
+  }
+
+  landBits() {
+    return 'AAAAAAAAAAAAQABACAgJASEhJAWEhJAVEBICAkLICggIAUEgZAAMhZABMDUABkDAABgIAAdg7AAMmJAjM3MADsTcgZgxMtNi5snMmolvce8tbvXFt73XFv/62tv8+ztPe+3t//2Vt7329v722tv/3yt7f+3t/e+1t/v/dv7+ytv5/ytv9+2t/P21t/L2Vtb+31t5+ytn5W+tjN23t/L2Vs7O31t5Oy8r5e+szJyfk3J2VlbK3EmZOScn5e6k7JyZkzJzRl7O3UnZOSOn5+aE/Jy7kzJzQk7OzQnZOXenZ+aE/JyZk7NzYk7OzIn5OTen5+ak3J6bk/Nzam7OzUm5PTen5+fU3Jyb03Nzam7PzSm5OTen5+bUnJyb03Nzak7Ozek5OTcn5+TU3JybU3Nyam7Pzam5OTWn5+TU3Jab03Nyak7Pyak5KTen5uTU3JabUXNSbk7Nyak5GTej5uTUjI6bU3Nybk7JzakZCTen5uTEjJqbU3MybkbNyakZJSej5+TMjJqTEzMqTkbO6akZNScj5tSMjJ6TEzMKRkbOqak5NScjZtScjJzTE3MqRk7MqRk5MSen5tSMnJhRE3IiTk7MqRkxPaMm5FSMmJhRE2JiTk7MqTgxMaMm5ESMmJhTc2JyTk7IqRgxMaMm5ESMmJhTM3JiRk7IyBkxNaMmZPSMnJIRM2JqRkzI6BkxNaMnRNSMnJLRM2JqRkzIqBkxJaMmxNSMmJBRM2JKRk3IqBkxJaMmxNSMnpBRM2JKRk3IqRk1JaMmxJSMnpJRc2JKRk2IKTk1JaMmxJScmpJTc2JKTk2JKTk1JaemxJSckpJTUmpKTkmJKTk1JaemxJScghJTUkpKTkmJKTklJafmlJScghJTUkpKRkkpKTklJabmlJScglJTUkpKRkkpKTkFJabklJScglJSckpKREUpKTklpaaklJScglJSckpKREEpKTgFpaaglJSIklJScEpKTUEpKTAlpaSglJSMklJScEpKTUEpKTAlpaSglJSKmlJSYEpKSUEpKTA1paSAlJQKmlJSYEpKSQEpKTQkpaSAlBSaClJTYEhISQGpKRQkpKTAlJSSClJTaEhISQEpKRQEpKTCkJCSAlJTaEhKSQUhKRQEpKbCkJCSClJSKQhITQUhKRUEpKbwEJCaAkJSKAhITQEhIBUFhKTQEJCaAkJSKAhITUEhIDUEhKSQEJCaAkJQCggITSEhIDUEhKKQEJCaAkJQCggIRSEhIDUFhKKQEBCKwkJQSggIRSEhIAUFhKAQEBCKQkJASggIRSEhIAQEhKAUEBCKQkJACgoIRSEhIAQEhIAUEBCKwkJACigIQSEhICSEhYAUUBCKQkJASCgIASmhIASUhYCUVBCKSkJBSCgIASmhIASVhICUUBAKSkJBCCgIASGpIASUhIKUUBAKSkJBCCgKBSGpIASUhIIQUBQCSkJBCCgKBSmpIASUhIIQUBACSkJBCCgIBSGoIACUhKIQUBACSkJBACgIBSWoIASUhKIAUBAKClBBAChIRQWgIAQUhIIAUBCKClBBAChIRQWgIBAUgIIAUBCKClBBAChIBQWgIBAVgIIAUBCKCkBBICpABQGgIBQVgIIAVAAKCkBBICpABQGgIBQVgKJAVAAKCkBBICpABQGoABQVgIJAVICKAkBBKCpABYGoABQQgIJAVICKAkABKCoABYGoCBQUgAJQVIAKCkEBKCACBYGoCBQVgAJQVIAKClEBKCgCBYSoCBUVgQJSUIQKCkEBKCoCBYSoCBUUgwJSUIQKCEEBKCgCBYSgCBUUgwJSUAQKCEEBKCgGBaSgABUQgwJSUAQKCEEBKCgGBaSgCBUQgwJSUAQKCEEBKCBGBaSgCBUQgwJSUIQKSEEBKCBGBaSgCBQQggJQUAwKSEEBKCJGBaSoCBQQggJQRAgKSEEBKCAGBaCgABSQggJQQAgKSEEBKCAGBaCgABSQggJQQAgKQEERKCAEBaCgEBSAggJQQAgKQEEBKCAFBaCAEBSFggJQQAgKQEEBKAIFBaCAEBSBgiJQRAoKQAEBKAoFBaCAEBSAgiJQBAoKQBEhKAoFRaCIFBSAoiJQFAoKQBEhKAIFRaCIFBSAIgJQFAoKQBEhKAJFRKAoFBSAIgJQFAqKQFEpKAJFRKAoFBSAIgJQBIqIQFEoKAJFBKAoFBCBogJQBIqIQFEoKAJFBKAIFBGBohBQBIqIQFEoIgJFBKAIFBGBohBUBIqIQBEoIgJFAagIFBGBolBEBIqIQBEoIgJFAagIFBGBIlBEBIqCUBEoIgJFoagIFBGhIlBEBIqCUBEoIgJFoIgIFAGhIlBEBIoCUBEoAkJFoIgIFAWhIlAEBIrAEREoAkJFoAgIFAUhIlAEhIpAEREoAkJFoAgIFAEjIlAEhIpAERAoAkJEoAgIFIEjIlAEhIpAERAoAkZEoAgIFIEiIFAEhIpAERAoAkZEoAgIFYEiIFAEhIhAERAoAkRAoAgIEYEiIFAEjIhAERAoAkRAoAgIEYEiIFAEjIBAERAiAkVAoAAYAYEiIFAEiIBAARAiAkVAoAAYAYECIEAEiIBAARACAgVAgAAQAYECIEQECoAAASACAgRAgAAQAAECIAQACIAAASAAAgRAAAAQAAECQAAACIAAACAAAgRAAAAQAAECQAAACIAAACAQAgSAAAAQCAEAQAAACAAAACAQAgSAAAAQAAEAQCAAAAABACAQAACAAAAQAAAAQCAAAAABACAAAACAQAAAAAAAQAAAAACBAAAAAgCAAAAAAAIAQAAAAACBAAAAAgCAAAAAAAIBAAAEAAABAAAABAKAAAAAAAIAAAAAAAABAAAABAIAAAAAAAIAAAAIBAAAAAAABAAAAAAAAAIAAAAIAAAAAAAABAAAABAAAAIAAAAIAAAAAAAABAAAABAAAAAAAAAIAAAAAAAAAAAAABAAAAAAAAAIAAAAIAAAAACAABAAAAAAAAAAAAAAIAAAAAAAABAAAAAAAAAIAAAAAAAAAAAAABAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAIAAAAAAAAAAAAABAAAAAAAAAAAAAAIAAAAAAA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w==';
+  }
+
+  fmtDate(s) {
+    const m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const p = String(s).split('-');
+    return Number(p[2]) + ' ' + m[Number(p[1]) - 1] + ' ' + p[0];
+  }
+
+  fmtCoord(v, pos, neg) {
+    return Math.abs(v).toFixed(2) + '° ' + (v >= 0 ? pos : neg);
+  }
+
+  renderVals() {
+    const st = this.state || {};
+    const scan = this.cityData().filter((c) => c.scan);
+    const fi = st.focus || 0;
+    const f = scan[fi] || scan[0];
+
+    if (!this._setCanvas) {
+      this._setCanvas = (el) => { if (el) this.globeStart(el); };
+    }
+    if (!this._fieldRef) {
+      this._fields = {};
+      this._fieldRef = {};
+      ['name', 'org', 'email', 'region', 'msg'].forEach((k) => {
+        this._fieldRef[k] = (el) => { this._fields[k] = el; };
+      });
+    }
+
+    const all = this.articleData();
+    const filter = st.filter || 'All';
+    const cats = ['All'];
+    all.forEach((a) => { if (cats.indexOf(a.category) < 0) cats.push(a.category); });
+    const list = all
+      .filter((a) => filter === 'All' || a.category === filter)
+      .map((a) => ({
+        title: a.title,
+        type: a.type,
+        category: a.category,
+        readTime: a.readTime,
+        date: this.fmtDate(a.date),
+        href: 'https://numenint.com/#/article/' + a.id
+      }));
+
+    const err = st.formError || '';
+    return {
+      setCanvas: this._setCanvas,
+      focusName: f.name,
+      focusCountry: f.country,
+      focusLat: this.fmtCoord(f.lat, 'N', 'S'),
+      focusLon: this.fmtCoord(f.lon, 'E', 'W'),
+      cities: scan.map((c, i) => ({
+        name: c.name,
+        cls: i === fi ? 'chip is-on' : 'chip',
+        pressed: i === fi,
+        pick: () => this.pickCity(i)
+      })),
+      menuOpen: !!st.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !(this.state && this.state.menuOpen) }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuLabel: st.menuOpen ? 'Close' : 'Menu',
+      filters: cats.map((c) => ({
+        label: c,
+        count: c === 'All' ? all.length : all.filter((a) => a.category === c).length,
+        cls: c === filter ? 'tab is-on' : 'tab',
+        pressed: c === filter,
+        pick: () => this.setState({ filter: c })
+      })),
+      featured: list[0],
+      rest: list.slice(1),
+      hasRest: list.length > 1,
+      sent: !!st.sent,
+      notSent: !st.sent,
+      sentName: st.sentName || '',
+      sentEmail: st.sentEmail || '',
+      nameError: err === 'name',
+      emailError: err === 'email',
+      submit: () => this.submitForm(),
+      again: () => this.setState({ sent: false, formError: '' }),
+      refName: this._fieldRef.name,
+      refOrg: this._fieldRef.org,
+      refEmail: this._fieldRef.email,
+      refRegion: this._fieldRef.region,
+      refMsg: this._fieldRef.msg
+    };
+  }
+
+  submitForm() {
+    const f = this._fields || {};
+    const val = (k) => ((f[k] && f[k].value) || '').trim();
+    const name = val('name');
+    const email = val('email');
+    if (!name) { this.setState({ formError: 'name' }); if (f.name) f.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ formError: 'email' }); if (f.email) f.email.focus(); return; }
+    this.setState({ sent: true, formError: '', sentName: name.split(/\s+/)[0], sentEmail: email });
+  }
+
+  pickCity(i) {
+    if (this._g) this.globeGoTo(i, true);
+    else this.setState({ focus: i });
+  }
+
+  componentDidMount() {
+    if (this._canvas && !this._g) this.globeStart(this._canvas);
+  }
+
+  componentDidUpdate() {
+    const g = this._g;
+    if (!g) return;
+    g.auto = this.props.autoScan !== false;
+    g.arcsOn = this.props.showCorridors !== false;
+    this.globeKick();
+  }
+
+  componentWillUnmount() {
+    this.globeStop();
+  }
+
+  // ---------- Globe ----------
+  landPoints() {
+    if (this._land) return this._land;
+    const bin = atob(this.landBits());
+    const N = 20000;
+    const ga = Math.PI * (3 - Math.sqrt(5));
+    const out = [];
+    for (let i = 0; i < N; i++) {
+      if (!((bin.charCodeAt(i >> 3) >> (i & 7)) & 1)) continue;
+      const z = 1 - (i + 0.5) * 2 / N;
+      const r = Math.sqrt(1 - z * z);
+      const th = i * ga;
+      out.push(r * Math.cos(th), r * Math.sin(th), z);
+    }
+    this._land = new Float32Array(out);
+    return this._land;
+  }
+
+  vec(lat, lon) {
+    const p = lat * Math.PI / 180;
+    const l = lon * Math.PI / 180;
+    return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
+  }
+
+  makeArc(a, b) {
+    const S = 48;
+    const dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+    const om = Math.acos(dot);
+    const so = Math.sin(om) || 1;
+    const h = 0.04 + 0.22 * om / Math.PI;
+    const pts = new Float32Array((S + 1) * 3);
+    for (let i = 0; i <= S; i++) {
+      const t = i / S;
+      const ka = Math.sin((1 - t) * om) / so;
+      const kb = Math.sin(t * om) / so;
+      const lift = 1 + h * Math.sin(Math.PI * t);
+      pts[i * 3] = (a[0] * ka + b[0] * kb) * lift;
+      pts[i * 3 + 1] = (a[1] * ka + b[1] * kb) * lift;
+      pts[i * 3 + 2] = (a[2] * ka + b[2] * kb) * lift;
+    }
+    return pts;
+  }
+
+  globeStart(canvas) {
+    if (this._g && this._g.canvas === canvas) return;
+    this.globeStop();
+    this._canvas = canvas;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const byId = {};
+    const cities = this.cityData().map((c) => {
+      const o = Object.assign({}, c, { v: this.vec(c.lat, c.lon) });
+      byId[c.id] = o;
+      return o;
+    });
+    const scan = cities.filter((c) => c.scan);
+    const arcs = this.arcData().map((p) => this.makeArc(byId[p[0]].v, byId[p[1]].v));
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const idx = (this.state && this.state.focus) || 0;
+    const first = scan[idx];
+    const now = performance.now();
+    const g = this._g = {
+      canvas, ctx, reduce, cities, scan, arcs,
+      land: this.landPoints(),
+      scratch: null,
+      lam: reduce ? first.lon : first.lon - 38,
+      phi: reduce ? first.lat : first.lat - 14,
+      w: 0, h: 0, dpr: 1, R: 0, cx: 0, cy: 0,
+      t0: now, last: now, intro: reduce ? 1 : 0,
+      tween: null, holdUntil: 0, idx,
+      auto: this.props.autoScan !== false,
+      arcsOn: this.props.showCorridors !== false,
+      pausedUntil: 0, drag: null, inertia: false, vel: [0, 0],
+      hover: -1, visible: true, raf: 0,
+      proj: new Float32Array(cities.length * 3)
+    };
+    g.scratch = new Float32Array(g.land.length);
+    if (!reduce) {
+      g.tween = { t0: now + 150, dur: 2100, l0: g.lam, dl: first.lon - g.lam, p0: g.phi, dp: first.lat - g.phi };
+    } else {
+      g.holdUntil = Infinity;
+    }
+
+    const toLocal = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const s = g.w / (r.width || 1);
+      return [(e.clientX - r.left) * s, (e.clientY - r.top) * s, s];
+    };
+    const onDown = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      const p = toLocal(e);
+      g.drag = { x: p[0], y: p[1], lam: g.lam, phi: g.phi, moved: 0, t: performance.now(), lx: p[0], ly: p[1] };
+      g.tween = null;
+      g.inertia = false;
+      g.vel = [0, 0];
+      if (canvas.setPointerCapture && e.pointerId !== undefined) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+    };
+    const onMove = (e) => {
+      const p = toLocal(e);
+      if (g.drag) {
+        const d = g.drag;
+        const k = 180 / Math.PI / (g.R || 1);
+        d.moved = Math.max(d.moved, Math.abs(p[0] - d.x) + Math.abs(p[1] - d.y));
+        g.lam = d.lam - (p[0] - d.x) * k;
+        g.phi = Math.max(-25, Math.min(75, d.phi + (p[1] - d.y) * k));
+        const t = performance.now();
+        const dt = Math.max(8, t - d.t);
+        const cap = 0.35;
+        const vx = -(p[0] - d.lx) * k / dt;
+        const vy = (p[1] - d.ly) * k / dt;
+        g.vel = [Math.max(-cap, Math.min(cap, g.vel[0] * 0.5 + vx * 0.5)), Math.max(-cap, Math.min(cap, g.vel[1] * 0.5 + vy * 0.5))];
+        d.t = t; d.lx = p[0]; d.ly = p[1];
+        g.pausedUntil = t + 7000;
+        canvas.style.cursor = 'grabbing';
+        this.globeKick();
+        return;
+      }
+      const h = this.globeHit(p[0], p[1]);
+      if (h !== g.hover) {
+        g.hover = h;
+        canvas.style.cursor = h >= 0 && g.cities[h].scan ? 'pointer' : 'grab';
+        this.globeKick();
+      }
+    };
+    const onUp = (e) => {
+      const d = g.drag;
+      if (!d) return;
+      g.drag = null;
+      canvas.style.cursor = 'grab';
+      if (d.moved < 5) {
+        const p = toLocal(e);
+        const h = this.globeHit(p[0], p[1]);
+        if (h >= 0 && g.cities[h].scan) this.pickCity(g.scan.indexOf(g.cities[h]));
+      } else if (!g.reduce) {
+        if (performance.now() - d.t > 90) g.vel = [0, 0];
+        g.inertia = Math.abs(g.vel[0]) + Math.abs(g.vel[1]) > 0.002;
+      }
+      g.lam = ((g.lam % 360) + 540) % 360 - 180;
+      this.globeKick();
+    };
+    const onLeave = () => {
+      if (g.hover !== -1) { g.hover = -1; this.globeKick(); }
+    };
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', onUp);
+    canvas.addEventListener('pointerleave', onLeave);
+    const onVis = () => { if (!document.hidden) this.globeKick(); };
+    document.addEventListener('visibilitychange', onVis);
+    try {
+      g.ro = new ResizeObserver(() => this.globeResize());
+      g.ro.observe(canvas);
+    } catch (err) {}
+    try {
+      g.io = new IntersectionObserver((ents) => {
+        g.visible = ents.some((x) => x.isIntersecting);
+        if (g.visible) this.globeKick();
+      });
+      g.io.observe(canvas);
+    } catch (err) {}
+    g.off = () => {
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointerup', onUp);
+      canvas.removeEventListener('pointercancel', onUp);
+      canvas.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', onVis);
+      if (g.ro) g.ro.disconnect();
+      if (g.io) g.io.disconnect();
+    };
+    this.globeResize();
+  }
+
+  globeStop() {
+    const g = this._g;
+    if (!g) return;
+    if (g.raf) cancelAnimationFrame(g.raf);
+    if (g.off) g.off();
+    this._g = null;
+  }
+
+  globeResize() {
+    const g = this._g;
+    if (!g) return;
+    const w = Math.max(1, g.canvas.clientWidth);
+    const h = Math.max(1, g.canvas.clientHeight);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    g.canvas.width = Math.round(w * dpr);
+    g.canvas.height = Math.round(h * dpr);
+    g.w = w; g.h = h; g.dpr = dpr;
+    g.cx = w / 2; g.cy = h / 2;
+    g.R = Math.min(w, h) * 0.36;
+    this.globeKick();
+  }
+
+  globeKick() {
+    const g = this._g;
+    if (!g || g.raf) return;
+    g.raf = requestAnimationFrame((now) => {
+      g.raf = 0;
+      if (this._g !== g) return;
+      const more = this.globeStep(now);
+      if (more && g.visible && !document.hidden) this.globeKick();
+    });
+  }
+
+  globeGoTo(i, user) {
+    const g = this._g;
+    if (!g) return;
+    const c = g.scan[i];
+    if (!c) return;
+    g.idx = i;
+    const dl = (((c.lon - g.lam) % 360) + 540) % 360 - 180;
+    const dp = c.lat - g.phi;
+    const dist = Math.sqrt(dl * dl + dp * dp);
+    const now = performance.now();
+    g.inertia = false;
+    g.tween = { t0: now, dur: g.reduce ? 0 : Math.max(900, Math.min(2200, 700 + dist * 26)), l0: g.lam, dl, p0: g.phi, dp };
+    if (user) g.pausedUntil = now + 9000;
+    if (((this.state && this.state.focus) || 0) !== i) this.setState({ focus: i });
+    this.globeKick();
+  }
+
+  globeHit(x, y) {
+    const g = this._g;
+    if (!g) return -1;
+    let best = -1;
+    let bd = 15 * 15;
+    for (let i = 0; i < g.cities.length; i++) {
+      if (g.proj[i * 3 + 2] < 0.08) continue;
+      const dx = g.proj[i * 3] - x;
+      const dy = g.proj[i * 3 + 1] - y;
+      const d = dx * dx + dy * dy - (g.cities[i].scan ? 30 : 0);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+
+  globeStep(now) {
+    const g = this._g;
+    const dt = Math.min(64, now - g.last);
+    g.last = now;
+    let busy = !g.reduce;
+    if (g.intro < 1) { g.intro = Math.min(1, (now - g.t0) / 1700); busy = true; }
+    if (g.inertia && !g.drag) {
+      g.lam += g.vel[0] * dt;
+      g.phi = Math.max(-25, Math.min(75, g.phi + g.vel[1] * dt));
+      const decay = Math.pow(0.94, dt / 16);
+      g.vel[0] *= decay; g.vel[1] *= decay;
+      if (Math.abs(g.vel[0]) + Math.abs(g.vel[1]) < 0.0004) g.inertia = false;
+      busy = true;
+    }
+    if (g.tween && now >= g.tween.t0) {
+      const tw = g.tween;
+      const t = tw.dur > 0 ? Math.min(1, (now - tw.t0) / tw.dur) : 1;
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      g.lam = tw.l0 + tw.dl * e;
+      g.phi = tw.p0 + tw.dp * e;
+      if (t >= 1) {
+        g.tween = null;
+        g.lam = ((g.lam % 360) + 540) % 360 - 180;
+        g.holdUntil = now + 2700;
+      }
+      busy = true;
+    }
+    if (g.auto && !g.reduce && !g.drag && !g.inertia && !g.tween && now > g.pausedUntil && now > g.holdUntil) {
+      this.globeGoTo((g.idx + 1) % g.scan.length, false);
+    }
+    this.globeDraw(now);
+    return busy || !!g.drag || g.inertia || !!g.tween;
+  }
+
+  globeDraw(now) {
+    const g = this._g;
+    const ctx = g.ctx;
+    const R = g.R, cx = g.cx, cy = g.cy;
+    const TAU = Math.PI * 2;
+    const maroon = '107,15,28';
+    ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0);
+    ctx.clearRect(0, 0, g.w, g.h);
+    if (R <= 0) return;
+    const ease = 1 - Math.pow(1 - g.intro, 3);
+    const lam = g.lam * Math.PI / 180, phi = g.phi * Math.PI / 180;
+    const cl = Math.cos(lam), sl = Math.sin(lam), cp = Math.cos(phi), sp = Math.sin(phi);
+
+    ctx.globalAlpha = 0.35 + 0.65 * ease;
+    const halo = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.05);
+    halo.addColorStop(0, 'rgba(' + maroon + ',0.13)');
+    halo.addColorStop(1, 'rgba(' + maroon + ',0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.05, 0, TAU); ctx.fill();
+    const body = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.05, cx, cy, R);
+    body.addColorStop(0, '#ffffff');
+    body.addColorStop(0.7, '#fbf7f7');
+    body.addColorStop(1, '#f1e6e8');
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // graticule
+    ctx.lineWidth = 0.6;
+    ctx.strokeStyle = 'rgba(' + maroon + ',' + (0.11 * ease).toFixed(3) + ')';
+    ctx.beginPath();
+    const seg = (lat, lon, first) => {
+      const p = lat * Math.PI / 180, l = lon * Math.PI / 180;
+      const x = Math.cos(p) * Math.cos(l), y = Math.cos(p) * Math.sin(l), z = Math.sin(p);
+      const c = x * cl + y * sl;
+      const sz = sp * z + cp * c;
+      const X = cx + R * (y * cl - x * sl), Y = cy - R * (cp * z - sp * c);
+      if (sz <= 0) return false;
+      if (first) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      return true;
+    };
+    for (let lon = -180; lon < 180; lon += 20) {
+      let on = false;
+      for (let lat = -80; lat <= 80; lat += 4) on = seg(lat, lon, !on);
+    }
+    for (let lat = -60; lat <= 80; lat += 20) {
+      let on = false;
+      for (let lon = -180; lon <= 180; lon += 4) on = seg(lat, lon, !on);
+    }
+    ctx.stroke();
+
+    // land
+    const L = g.land, P = g.scratch, n = L.length / 3;
+    for (let i = 0; i < n; i++) {
+      const x = L[i * 3], y = L[i * 3 + 1], z = L[i * 3 + 2];
+      const c = x * cl + y * sl;
+      P[i * 3] = cx + R * (y * cl - x * sl);
+      P[i * 3 + 1] = cy - R * (cp * z - sp * c);
+      P[i * 3 + 2] = sp * z + cp * c;
+    }
+    const r0 = Math.max(0.9, R * 0.0072);
+    const cut = 1 - ease;
+    if (ease >= 1) {
+      ctx.fillStyle = 'rgba(' + maroon + ',0.07)';
+      ctx.beginPath();
+      const rb = r0 * 0.7;
+      for (let i = 0; i < n; i++) {
+        if (P[i * 3 + 2] >= -0.02) continue;
+        const X = P[i * 3], Y = P[i * 3 + 1];
+        ctx.moveTo(X + rb, Y); ctx.arc(X, Y, rb, 0, TAU);
+      }
+      ctx.fill();
+    }
+    const alphas = [0.34, 0.5, 0.66, 0.82, 0.96];
+    const sizes = [0.62, 0.74, 0.85, 0.94, 1.0];
+    for (let k = 0; k < 5; k++) {
+      const lo = k / 5, hi = (k + 1) / 5;
+      const rr = r0 * sizes[k];
+      ctx.fillStyle = 'rgba(' + maroon + ',' + alphas[k] + ')';
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const z = P[i * 3 + 2];
+        if (z <= 0 || z < lo || z >= (k === 4 ? 1.01 : hi) || z < cut) continue;
+        const X = P[i * 3], Y = P[i * 3 + 1];
+        ctx.moveTo(X + rr, Y); ctx.arc(X, Y, rr, 0, TAU);
+      }
+      ctx.fill();
+    }
+
+    // corridors
+    if (g.arcsOn && ease > 0.55) {
+      const fade = Math.min(1, (ease - 0.55) / 0.45);
+      const vis = (X, Y, z) => z > 0 || ((X - cx) * (X - cx) + (Y - cy) * (Y - cy)) > R * R;
+      for (let k = 0; k < g.arcs.length; k++) {
+        const A = g.arcs[k], S = A.length / 3 - 1;
+        const XY = new Float32Array((S + 1) * 3);
+        for (let i = 0; i <= S; i++) {
+          const x = A[i * 3], y = A[i * 3 + 1], z = A[i * 3 + 2];
+          const c = x * cl + y * sl;
+          XY[i * 3] = cx + R * (y * cl - x * sl);
+          XY[i * 3 + 1] = cy - R * (cp * z - sp * c);
+          XY[i * 3 + 2] = sp * z + cp * c;
+        }
+        const strokeRange = (a, b, style, wdt) => {
+          ctx.strokeStyle = style; ctx.lineWidth = wdt;
+          ctx.beginPath();
+          let on = false;
+          for (let i = Math.max(0, a); i <= Math.min(S, b); i++) {
+            const X = XY[i * 3], Y = XY[i * 3 + 1];
+            if (vis(X, Y, XY[i * 3 + 2])) { if (on) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); on = true; } else on = false;
+          }
+          ctx.stroke();
+        };
+        strokeRange(0, S, 'rgba(' + maroon + ',' + (0.3 * fade).toFixed(3) + ')', 1);
+        if (!g.reduce) {
+          const ph = ((now / 3400) + k * 0.37) % 1;
+          const head = Math.round(ph * (S + 10)) - 5;
+          strokeRange(head - 9, head, 'rgba(' + maroon + ',' + (0.9 * fade).toFixed(3) + ')', 1.7);
+        }
+      }
+    }
+
+    // cities
+    const cs = g.cities;
+    const active = g.scan[g.idx];
+    for (let i = 0; i < cs.length; i++) {
+      const v = cs[i].v;
+      const c = v[0] * cl + v[1] * sl;
+      g.proj[i * 3] = cx + R * (v[1] * cl - v[0] * sl);
+      g.proj[i * 3 + 1] = cy - R * (cp * v[2] - sp * c);
+      g.proj[i * 3 + 2] = sp * v[2] + cp * c;
+    }
+    if (ease > 0.7) {
+      const fade = Math.min(1, (ease - 0.7) / 0.3);
+      for (let i = 0; i < cs.length; i++) {
+        const z = g.proj[i * 3 + 2];
+        if (z < 0.06) continue;
+        const X = g.proj[i * 3], Y = g.proj[i * 3 + 1];
+        const city = cs[i];
+        ctx.globalAlpha = fade * Math.min(1, z * 3);
+        if (city === active) {
+          if (!g.reduce) {
+            for (let q = 0; q < 2; q++) {
+              const ph = ((now / 2300) + q * 0.5) % 1;
+              ctx.strokeStyle = 'rgba(' + maroon + ',' + ((1 - ph) * 0.55).toFixed(3) + ')';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath(); ctx.arc(X, Y, 6 + ph * 22, 0, TAU); ctx.stroke();
+            }
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(X, Y, 6.5, 0, TAU); ctx.fill();
+          ctx.fillStyle = 'rgb(' + maroon + ')';
+          ctx.beginPath(); ctx.arc(X, Y, 4.6, 0, TAU); ctx.fill();
+        } else if (city.scan) {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(X, Y, 4.2, 0, TAU); ctx.fill();
+          ctx.strokeStyle = 'rgb(' + maroon + ')';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(X, Y, 3.1, 0, TAU); ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(' + maroon + ',0.85)';
+          ctx.beginPath(); ctx.arc(X, Y, 2.2, 0, TAU); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+      const hv = g.hover;
+      if (hv >= 0 && cs[hv] !== active && g.proj[hv * 3 + 2] >= 0.08) {
+        const X = g.proj[hv * 3], Y = g.proj[hv * 3 + 1];
+        const label = cs[hv].name;
+        ctx.font = '600 12px Inter, system-ui, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+        ctx.strokeText(label, X + 10, Y - 11);
+        ctx.fillStyle = 'rgb(' + maroon + ')';
+        ctx.fillText(label, X + 10, Y - 11);
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>

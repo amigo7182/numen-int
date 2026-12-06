@@ -1,0 +1,72 @@
+/* Layout and controls shared by the public pages. Values are the approved design's
+   (design/reference/Main.dc.html). */
+
+/* As in the reference, max-width is the content width and the gutters sit outside it. */
+.container {
+  box-sizing: content-box;
+  max-width: var(--nm-container);
+  margin: 0 auto;
+  padding-left: var(--nm-gutter);
+  padding-right: var(--nm-gutter);
+}
+
+.site {
+  background: #fff;
+  color: var(--nm-ink);
+  overflow-x: hidden;
+}
+
+.h2 {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--nm-h2);
+  line-height: 1;
+  color: var(--nm-maroon);
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--nm-lead);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--nm-ink);
+}
+
+/* Primary button: maroon fill, white Inter 600, 2px radius, oxblood on hover. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  background: var(--nm-maroon);
+  color: #fff;
+  font-family: var(--nm-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--nm-radius-button);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--nm-oxblood);
+  color: #fff;
+}
+
+/* Underlined text link. Its size comes from the surrounding text. */
+.textLink {
+  font-family: var(--nm-sans);
+  font-weight: 500;
+  color: var(--nm-maroon);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.textLink:hover {
+  color: var(--nm-oxblood);
+  text-decoration-thickness: 2px;
+}

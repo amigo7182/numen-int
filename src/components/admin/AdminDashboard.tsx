@@ -1,42 +1,134 @@
-import { FormEvent, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { LogOut, Plus, FileText, Trash2, X } from 'lucide-react';
-import { clearToken, createArticle, deleteArticle, getToken, type NewArticle } from '../../lib/api';
+import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useArticles } from '../../contexts/ArticlesContext';
 import { categories } from '../../data/articles';
+import { clearToken, createArticle, deleteArticle, getToken, type NewArticle } from '../../lib/api';
+import { AdminLayout } from './AdminLayout';
+import styles from './admin.module.css';
 
-const PRIORITIES = ['high', 'medium', 'low'] as const;
-const TYPES = ['Article', 'Daily Digest'] as const;
+const PRIORITIES = ['high', 'medium', 'low'];
+const TYPES = ['Article', 'Daily Digest'];
+const CATEGORIES = categories.filter((c) => c !== 'All');
 
+// Today in the editor's own time zone (toISOString would give the UTC date).
 function todayIso() {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
+interface FormState {
+  type: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  category: string;
+  priority: string;
+  author: string;
+  tags: string;
+  content: string;
+}
+
+const emptyForm = (): FormState => ({
+  type: 'Article',
+  title: '',
+  excerpt: '',
+  date: todayIso(),
+  readTime: '5 min read',
+  category: 'Geopolitics',
+  priority: 'medium',
+  author: '',
+  tags: '',
+  content: '',
+});
+
+// The client only checks that a token exists; the API verifies it on every write. The
+// check sits in this wrapper so the dashboard's hooks always run in the same order.
 export function AdminDashboard() {
-  const navigate = useNavigate();
-  const { articles, reload } = useArticles();
-
   if (!getToken()) return <Navigate to="/admin/login" replace />;
+  return <Dashboard />;
+}
 
-  const [type, setType] = useState<string>('Article');
-  const [title, setTitle] = useState('');
-  const [excerpt, setExcerpt] = useState('');
-  const [date, setDate] = useState(todayIso());
-  const [readTime, setReadTime] = useState('5 min read');
-  const [category, setCategory] = useState('Geopolitics');
-  const [priority, setPriority] = useState<string>('medium');
-  const [author, setAuthor] = useState('');
-  const [tagsInput, setTagsInput] = useState('');
-  const [content, setContent] = useState('');
-
+function Dashboard() {
+  const navigate = useNavigate();
+  const { articles, loading, error: loadError, reload } = useArticles();
+  const [form, setForm] = useState<FormState>(emptyForm);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
-
+  const [published, setPublished] = useState<{ id: number; title: string } | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const listHeading = useRef<HTMLHeadingElement>(null);
+  const cancelDeleteButton = useRef<HTMLButtonElement>(null);
+  const returnFocusTo = useRef<number | null>(null);
+
+  // Keyboard focus follows the inline confirmation: onto "Cancel" (the safe choice) when it
+  // opens, and back to the row's Delete button when it is cancelled.
+  useEffect(() => {
+    if (confirmDeleteId !== null) {
+      cancelDeleteButton.current?.focus();
+    } else if (returnFocusTo.current !== null) {
+      document.querySelector<HTMLButtonElement>(`[data-delete-id="${returnFocusTo.current}"]`)?.focus();
+      returnFocusTo.current = null;
+    }
+  }, [confirmDeleteId]);
+
+  function cancelDelete(id: number) {
+    returnFocusTo.current = id;
+    setConfirmDeleteId(null);
+  }
+
+  const update =
+    (field: keyof FormState) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+      setForm((current) => ({ ...current, [field]: event.target.value }));
+
+  // An expired or invalid token sends the editor back to sign in.
+  function handleAuthFailure(message: string): boolean {
+    if (!/token|auth/i.test(message)) return false;
+    clearToken();
+    navigate('/admin/login', { replace: true });
+    return true;
+  }
+
+  function signOut() {
+    clearToken();
+    navigate('/admin/login', { replace: true });
+  }
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    setError(null);
+    setPublished(null);
+    setSubmitting(true);
+    try {
+      const payload: NewArticle = {
+        type: form.type,
+        title: form.title.trim(),
+        excerpt: form.excerpt.trim(),
+        date: form.date,
+        readTime: form.readTime.trim(),
+        category: form.category,
+        priority: form.priority,
+        author: form.author.trim(),
+        tags: form.tags
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean),
+        content: form.content,
+      };
+      const created = await createArticle(payload);
+      setPublished({ id: created.id, title: created.title });
+      setForm(emptyForm());
+      await reload();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to publish the article';
+      if (!handleAuthFailure(message)) setError(message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   async function handleDelete(id: number) {
     setDeleteError(null);
@@ -45,389 +137,286 @@ export function AdminDashboard() {
       await deleteArticle(id);
       setConfirmDeleteId(null);
       await reload();
+      // The row is gone; put focus somewhere sensible instead of the page body.
+      listHeading.current?.focus();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to delete article';
-      if (/token|auth/i.test(message)) {
-        clearToken();
-        navigate('/admin/login', { replace: true });
-        return;
-      }
-      setDeleteError(message);
+      const message = err instanceof Error ? err.message : 'Failed to delete the article';
+      if (!handleAuthFailure(message)) setDeleteError(message);
     } finally {
       setDeletingId(null);
     }
   }
 
-  function resetForm() {
-    setTitle('');
-    setExcerpt('');
-    setDate(todayIso());
-    setReadTime('5 min read');
-    setCategory('Geopolitics');
-    setPriority('medium');
-    setAuthor('');
-    setTagsInput('');
-    setContent('');
-    setType('Article');
-  }
-
-  function handleLogout() {
-    clearToken();
-    navigate('/admin/login', { replace: true });
-  }
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setSuccess(null);
-    setSubmitting(true);
-    try {
-      const tags = tagsInput
-        .split(',')
-        .map((t) => t.trim())
-        .filter((t) => t.length > 0);
-      const payload: NewArticle = {
-        type,
-        title,
-        excerpt,
-        date,
-        readTime,
-        category,
-        priority,
-        author,
-        tags,
-        content,
-      };
-      const created = await createArticle(payload);
-      setSuccess(`Published "${created.title}"`);
-      resetForm();
-      await reload();
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to create article';
-      if (/token|auth/i.test(message)) {
-        clearToken();
-        navigate('/admin/login', { replace: true });
-        return;
-      }
-      setError(message);
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  const adminCategories = categories.filter((c) => c !== 'All');
-
   return (
-    <div className="min-h-screen py-32 px-6">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center justify-between mb-8"
-        >
-          <div>
-            <h1 className="text-white/90 mb-1">Admin Dashboard</h1>
-            <p className="text-white/50 text-sm">
-              {articles.length} article{articles.length === 1 ? '' : 's'} published.
+    <AdminLayout
+      title="Dashboard"
+      actions={
+        <>
+          <Link to="/" className={styles.textLink}>
+            View site
+          </Link>
+          <button type="button" className={styles.secondary} onClick={signOut}>
+            Sign out
+          </button>
+        </>
+      }
+    >
+      <div className={styles.dashHead}>
+        <div>
+          <h1 className={styles.h1}>Dashboard</h1>
+          <p className={styles.subtle}>
+            {articles.length} article{articles.length === 1 ? '' : 's'} published.
+          </p>
+        </div>
+      </div>
+
+      <section className={styles.panel} aria-labelledby="new-article-title">
+        <h2 id="new-article-title" className={styles.h2}>
+          New article
+        </h2>
+        <form className={styles.formGrid} onSubmit={handleSubmit}>
+          <div className={`${styles.field} ${styles.wide}`}>
+            <label htmlFor="article-title" className={styles.label}>
+              Title
+            </label>
+            <input id="article-title" className={styles.input} value={form.title} onChange={update('title')} required />
+          </div>
+
+          <div className={`${styles.field} ${styles.wide}`}>
+            <label htmlFor="article-excerpt" className={styles.label}>
+              Excerpt
+            </label>
+            <textarea
+              id="article-excerpt"
+              className={styles.input}
+              rows={2}
+              value={form.excerpt}
+              onChange={update('excerpt')}
+              aria-describedby="article-excerpt-hint"
+              required
+            />
+            <p id="article-excerpt-hint" className={styles.hint}>
+              A short summary of the article.
             </p>
           </div>
-          <button
-            onClick={handleLogout}
-            className="flex items-center space-x-2 px-4 py-2 border border-white/10 text-white/70 hover:text-white hover:border-white/30 rounded transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign out</span>
-          </button>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-lg p-8 shadow-2xl mb-12"
-        >
-          <div className="flex items-center space-x-3 mb-6">
-            <div className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-teal-400/30 bg-teal-400/10">
-              <Plus className="w-5 h-5 text-teal-400" />
-            </div>
-            <h2 className="text-white/90">New Article</h2>
+          <div className={styles.field}>
+            <label htmlFor="article-type" className={styles.label}>
+              Type
+            </label>
+            <select id="article-type" className={styles.input} value={form.type} onChange={update('type')}>
+              {TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
           </div>
 
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <label className="block md:col-span-2">
-              <span className="block text-white/70 text-sm mb-2">Title</span>
-              <input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 placeholder:text-white/30 focus:outline-none focus:border-teal-400/50"
-                placeholder="Article title"
-              />
+          <div className={styles.field}>
+            <label htmlFor="article-category" className={styles.label}>
+              Category
             </label>
-
-            <label className="block md:col-span-2">
-              <span className="block text-white/70 text-sm mb-2">Excerpt</span>
-              <textarea
-                value={excerpt}
-                onChange={(e) => setExcerpt(e.target.value)}
-                required
-                rows={2}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 placeholder:text-white/30 focus:outline-none focus:border-teal-400/50 resize-y"
-                placeholder="Short summary shown on the listing page"
-              />
-            </label>
-
-            <label className="block">
-              <span className="block text-white/70 text-sm mb-2">Type</span>
-              <select
-                value={type}
-                onChange={(e) => setType(e.target.value)}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 focus:outline-none focus:border-teal-400/50"
-              >
-                {TYPES.map((t) => (
-                  <option key={t} value={t} className="bg-neutral-900">
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="block">
-              <span className="block text-white/70 text-sm mb-2">Category</span>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 focus:outline-none focus:border-teal-400/50"
-              >
-                {adminCategories.map((c) => (
-                  <option key={c} value={c} className="bg-neutral-900">
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="block">
-              <span className="block text-white/70 text-sm mb-2">Priority</span>
-              <select
-                value={priority}
-                onChange={(e) => setPriority(e.target.value)}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 focus:outline-none focus:border-teal-400/50"
-              >
-                {PRIORITIES.map((p) => (
-                  <option key={p} value={p} className="bg-neutral-900">
-                    {p}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="block">
-              <span className="block text-white/70 text-sm mb-2">Date</span>
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                required
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 focus:outline-none focus:border-teal-400/50"
-              />
-            </label>
-
-            <label className="block">
-              <span className="block text-white/70 text-sm mb-2">Read time</span>
-              <input
-                value={readTime}
-                onChange={(e) => setReadTime(e.target.value)}
-                required
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 placeholder:text-white/30 focus:outline-none focus:border-teal-400/50"
-                placeholder="5 min read"
-              />
-            </label>
-
-            <label className="block">
-              <span className="block text-white/70 text-sm mb-2">Author</span>
-              <input
-                value={author}
-                onChange={(e) => setAuthor(e.target.value)}
-                required
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 placeholder:text-white/30 focus:outline-none focus:border-teal-400/50"
-                placeholder="Author name"
-              />
-            </label>
-
-            <label className="block md:col-span-2">
-              <span className="block text-white/70 text-sm mb-2">Tags (comma-separated)</span>
-              <input
-                value={tagsInput}
-                onChange={(e) => setTagsInput(e.target.value)}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 placeholder:text-white/30 focus:outline-none focus:border-teal-400/50"
-                placeholder="Central Asia, Geopolitics, Energy"
-              />
-            </label>
-
-            <label className="block md:col-span-2">
-              <span className="block text-white/70 text-sm mb-2">Content (Markdown supported)</span>
-              <textarea
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                required
-                rows={14}
-                className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded text-white/90 placeholder:text-white/30 focus:outline-none focus:border-teal-400/50 font-mono text-sm resize-y"
-                placeholder={'# Heading\n\nWrite your article in Markdown…'}
-              />
-            </label>
-
-            {error && (
-              <div className="md:col-span-2 text-red-400 text-sm border border-red-500/30 bg-red-500/10 rounded px-3 py-2">
-                {error}
-              </div>
-            )}
-            {success && (
-              <div className="md:col-span-2 text-teal-400 text-sm border border-teal-400/30 bg-teal-400/10 rounded px-3 py-2">
-                {success}
-              </div>
-            )}
-
-            <div className="md:col-span-2 flex justify-end">
-              <button
-                type="submit"
-                disabled={submitting}
-                className="px-6 py-2 bg-teal-400/20 border border-teal-400/50 text-teal-400 rounded hover:bg-teal-400/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {submitting ? 'Publishing…' : 'Publish article'}
-              </button>
-            </div>
-          </form>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-lg p-8"
-        >
-          <div className="flex items-center space-x-3 mb-6">
-            <FileText className="w-5 h-5 text-teal-400" />
-            <h2 className="text-white/90">Existing articles</h2>
+            <select id="article-category" className={styles.input} value={form.category} onChange={update('category')}>
+              {CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
           </div>
-          {deleteError && (
-            <div className="admin-alert-error" style={{ marginBottom: '0.75rem' }}>
-              {deleteError}
+
+          <div className={styles.field}>
+            <label htmlFor="article-date" className={styles.label}>
+              Date
+            </label>
+            <input
+              id="article-date"
+              type="date"
+              className={styles.input}
+              value={form.date}
+              onChange={update('date')}
+              required
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="article-read-time" className={styles.label}>
+              Read time
+            </label>
+            <input
+              id="article-read-time"
+              className={styles.input}
+              value={form.readTime}
+              onChange={update('readTime')}
+              aria-describedby="article-read-time-hint"
+              required
+            />
+            <p id="article-read-time-hint" className={styles.hint}>
+              For example “5 min read”. The Russian site shows the minutes in Russian.
+            </p>
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="article-author" className={styles.label}>
+              Author
+            </label>
+            <input
+              id="article-author"
+              className={styles.input}
+              value={form.author}
+              onChange={update('author')}
+              autoComplete="name"
+              required
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="article-priority" className={styles.label}>
+              Priority
+            </label>
+            <select id="article-priority" className={styles.input} value={form.priority} onChange={update('priority')}>
+              {PRIORITIES.map((priority) => (
+                <option key={priority} value={priority}>
+                  {priority.charAt(0).toUpperCase() + priority.slice(1)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className={`${styles.field} ${styles.wide}`}>
+            <label htmlFor="article-tags" className={styles.label}>
+              Tags
+            </label>
+            <input
+              id="article-tags"
+              className={styles.input}
+              value={form.tags}
+              onChange={update('tags')}
+              aria-describedby="article-tags-hint"
+            />
+            <p id="article-tags-hint" className={styles.hint}>
+              Separate tags with commas, for example “Central Asia, Energy”.
+            </p>
+          </div>
+
+          <div className={`${styles.field} ${styles.wide}`}>
+            <label htmlFor="article-content" className={styles.label}>
+              Content
+            </label>
+            <textarea
+              id="article-content"
+              className={`${styles.input} ${styles.mono}`}
+              rows={16}
+              value={form.content}
+              onChange={update('content')}
+              aria-describedby="article-content-hint"
+              required
+            />
+            <p id="article-content-hint" className={styles.hint}>
+              Markdown. Use ## for section headings; the title above is shown as the article’s heading.
+            </p>
+          </div>
+
+          <div className={styles.formFooter}>
+            <div aria-live="polite">
+              {error && (
+                <p className={styles.error} role="alert">
+                  {error}
+                </p>
+              )}
+              {published && (
+                <p className={styles.success}>
+                  Published “{published.title}”.{' '}
+                  <Link to={`/article/${published.id}`} className={styles.inlineLink}>
+                    View article
+                  </Link>
+                </p>
+              )}
             </div>
-          )}
-          {articles.length === 0 ? (
-            <p className="text-white/50 text-sm">No articles yet — be the first to publish.</p>
-          ) : (
-            <ul className="divide-y divide-white/10">
-              {articles.map((a) => {
-                const isConfirming = confirmDeleteId === a.id;
-                const isDeleting = deletingId === a.id;
-                return (
-                  <li
-                    key={a.id}
-                    className="py-3 flex items-center justify-between"
-                    style={{ gap: '1rem' }}
+            <button type="submit" className={styles.primary} disabled={submitting}>
+              {submitting ? 'Publishing…' : 'Publish article'}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section className={styles.panel} aria-labelledby="published-title">
+        <h2 id="published-title" ref={listHeading} tabIndex={-1} className={styles.h2}>
+          Published articles
+        </h2>
+        {deleteError && (
+          <p className={`${styles.error} ${styles.listMessage}`} role="alert">
+            {deleteError}
+          </p>
+        )}
+        {articles.length === 0 ? (
+          <p className={`${styles.subtle} ${styles.listMessage}`}>
+            {loading ? 'Loading…' : loadError ? `The articles could not be loaded: ${loadError}` : 'No articles yet.'}
+          </p>
+        ) : (
+          <ul className={styles.articleList}>
+            {articles.map((article) => {
+              const confirming = confirmDeleteId === article.id;
+              const deleting = deletingId === article.id;
+              return (
+                <li key={article.id} className={styles.articleRow}>
+                  <div className={styles.articleInfo}>
+                    <p className={styles.articleTitle}>
+                      <Link to={`/article/${article.id}`}>{article.title}</Link>
+                    </p>
+                    <p className={styles.articleMeta}>
+                      #{article.id} · {article.type} · {article.category} · {article.date} · {article.author}
+                    </p>
+                  </div>
+                  <div
+                    className={styles.rowActions}
+                    onKeyDown={(event) => {
+                      if (confirming && !deleting && event.key === 'Escape') cancelDelete(article.id);
+                    }}
                   >
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <p
-                        className="text-white/90"
-                        style={{
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {a.title}
-                      </p>
-                      <p className="text-white/40 text-xs">
-                        #{a.id} · {a.category} · {a.date} · {a.author}
-                      </p>
-                    </div>
-
-                    {isConfirming ? (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <span
-                          className="text-white/60"
-                          style={{ fontSize: '0.8rem', whiteSpace: 'nowrap' }}
-                        >
-                          Delete this article?
-                        </span>
+                    {confirming ? (
+                      <>
+                        <span className={styles.confirmText}>Delete this article?</span>
                         <button
                           type="button"
-                          onClick={() => handleDelete(a.id)}
-                          disabled={isDeleting}
-                          style={{
-                            padding: '0.35rem 0.75rem',
-                            fontSize: '0.8rem',
-                            background: 'rgba(248, 113, 113, 0.15)',
-                            border: '1px solid rgba(248, 113, 113, 0.5)',
-                            color: 'rgb(252, 165, 165)',
-                            borderRadius: '6px',
-                            cursor: isDeleting ? 'not-allowed' : 'pointer',
-                            opacity: isDeleting ? 0.6 : 1,
-                          }}
+                          className={styles.danger}
+                          onClick={() => handleDelete(article.id)}
+                          disabled={deleting}
                         >
-                          {isDeleting ? 'Deleting…' : 'Yes, delete'}
+                          {deleting ? 'Deleting…' : 'Yes, delete'}
                         </button>
                         <button
+                          ref={cancelDeleteButton}
                           type="button"
-                          onClick={() => setConfirmDeleteId(null)}
-                          disabled={isDeleting}
-                          aria-label="Cancel"
-                          style={{
-                            padding: '0.35rem',
-                            background: 'transparent',
-                            border: '1px solid rgba(255, 255, 255, 0.15)',
-                            color: 'rgba(255, 255, 255, 0.7)',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            display: 'inline-flex',
-                          }}
+                          className={styles.textButton}
+                          onClick={() => cancelDelete(article.id)}
+                          disabled={deleting}
                         >
-                          <X className="w-3.5 h-3.5" />
+                          Cancel
                         </button>
-                      </div>
+                      </>
                     ) : (
                       <button
                         type="button"
+                        className={styles.textButton}
+                        data-delete-id={article.id}
                         onClick={() => {
                           setDeleteError(null);
-                          setConfirmDeleteId(a.id);
+                          setConfirmDeleteId(article.id);
                         }}
-                        aria-label={`Delete ${a.title}`}
-                        title="Delete article"
-                        style={{
-                          padding: '0.4rem',
-                          background: 'transparent',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
-                          color: 'rgba(255, 255, 255, 0.55)',
-                          borderRadius: '6px',
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          transition: 'color 160ms ease, border-color 160ms ease, background 160ms ease',
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.color = 'rgb(252, 165, 165)';
-                          e.currentTarget.style.borderColor = 'rgba(248, 113, 113, 0.5)';
-                          e.currentTarget.style.background = 'rgba(248, 113, 113, 0.08)';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.color = 'rgba(255, 255, 255, 0.55)';
-                          e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                          e.currentTarget.style.background = 'transparent';
-                        }}
+                        aria-label={`Delete “${article.title}”`}
                       >
-                        <Trash2 className="w-4 h-4" />
+                        Delete
                       </button>
                     )}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </motion.div>
-      </div>
-    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+    </AdminLayout>
   );
 }

@@ -1,0 +1,76 @@
+/* Global base styles for the Numen Analytics design. Values come from tokens.css and the
+   page stylesheet in design/reference/Main.dc.html.
+
+   There is no CSS reset: like the reference, the site builds on the browser's defaults
+   (including content-box sizing), and every component sets its own margins. The rules sit
+   in a cascade layer so that any component style (CSS Modules are unlayered) wins. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--nm-ink);
+    font-family: var(--nm-serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: var(--nm-maroon);
+  }
+
+  a:hover {
+    color: var(--nm-oxblood);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nm-maroon);
+    outline-offset: 3px;
+  }
+
+  /* Dark sections (the maroon band, the footer) use a white focus ring. */
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Sections that receive focus after a section link (see lib/sections.ts) don't need a ring
+     around the whole block; the next Tab continues from there. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  .sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    * {
+      transition: none !important;
+    }
+  }
+}

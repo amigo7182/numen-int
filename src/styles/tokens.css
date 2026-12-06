@@ -1,0 +1,35 @@
+/* Numen Analytics design tokens. Import once in src/main.tsx. */
+:root {
+  /* Colour */
+  --nm-maroon: #6b0f1c;      /* brand: logo, headings, buttons, the "What we do" band */
+  --nm-oxblood: #3f0911;     /* footer background, button hover */
+  --nm-ink: #2a0e13;         /* body text on light backgrounds */
+  --nm-muted: #765a5f;       /* secondary text on white or mist (6.2:1 on white) */
+  --nm-rose: #ead3d7;        /* body text on maroon (8.7:1) */
+  --nm-rose-muted: #d7adb4;  /* numerals and labels on maroon (6.2:1) */
+  --nm-hair: #e8dcde;        /* rules between list rows */
+  --nm-hair-soft: #f0e6e8;   /* header border, mobile menu rules */
+  --nm-field: #bfa6ab;       /* form field underline */
+  --nm-chip-border: #dcc9cd; /* filter pill border */
+  --nm-mist: #f8f3f4;        /* team section background */
+  --nm-error: #a3132b;       /* form errors (7.8:1 on white) */
+  --nm-compass: #eee2e4;     /* faint compass lines behind the hero */
+
+  /* Type */
+  --nm-serif: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  --nm-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nm-h1: clamp(36px, 3.6vw, 56px);
+  --nm-h1-italic: clamp(56px, 6.2vw, 96px);
+  --nm-h2: clamp(40px, 4.6vw, 72px);
+  --nm-lead: clamp(19px, 1.5vw, 22px);
+  --nm-hero-lead: clamp(19px, 1.55vw, 23px);
+  --nm-tracking-wordmark: 0.38em;
+  --nm-tracking-label: 0.24em;
+
+  /* Layout */
+  --nm-container: 1360px;
+  --nm-gutter: clamp(20px, 4vw, 64px);
+  --nm-section-y: clamp(80px, 8.5vw, 136px);
+  --nm-diagonal: clamp(40px, 7vw, 120px);
+  --nm-radius-button: 2px;
+}

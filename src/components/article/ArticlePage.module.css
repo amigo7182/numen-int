@@ -1,0 +1,252 @@
+/* The article page uses the homepage's type and colour: a single reading column, the
+   featured article's header style, and Cormorant body text at the design's lead size. */
+
+.main {
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: var(--nm-section-y);
+}
+
+.column {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.back {
+  margin: 0;
+  font-family: var(--nm-sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--nm-maroon);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--nm-oxblood);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.status {
+  margin: 32px 0 0;
+  font-family: var(--nm-sans);
+  font-size: 15px;
+  color: var(--nm-muted);
+}
+
+.article {
+  margin-top: clamp(20px, 2.5vw, 32px);
+  border-top: 2px solid var(--nm-maroon);
+  padding-top: 28px;
+}
+
+.kicker {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-family: var(--nm-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nm-muted);
+}
+
+.title {
+  margin: 16px 0 0;
+  font-weight: 600;
+  font-size: clamp(36px, 4.2vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  color: var(--nm-maroon);
+  font-feature-settings: 'liga' 1, 'dlig' 1;
+}
+
+.meta {
+  margin: 24px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-family: var(--nm-sans);
+  font-size: 14px;
+  color: var(--nm-muted);
+}
+
+.body {
+  margin-top: clamp(36px, 4vw, 56px);
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--nm-ink);
+  overflow-wrap: break-word;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body p {
+  margin: 0 0 1em;
+}
+
+.body h2 {
+  margin: 1.7em 0 0.5em;
+  font-weight: 600;
+  font-size: clamp(30px, 2.6vw, 38px);
+  line-height: 1.1;
+  color: var(--nm-maroon);
+}
+
+.body h3 {
+  margin: 1.5em 0 0.4em;
+  font-weight: 600;
+  font-size: clamp(25px, 2vw, 30px);
+  line-height: 1.15;
+  color: var(--nm-ink);
+}
+
+.body h4 {
+  margin: 1.4em 0 0.3em;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--nm-ink);
+}
+
+.body ul,
+.body ol {
+  margin: 0 0 1em;
+  padding-left: 1.3em;
+}
+
+.body li {
+  margin: 0.35em 0;
+}
+
+.body li::marker {
+  color: var(--nm-maroon);
+}
+
+.body blockquote {
+  margin: 1.4em 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--nm-maroon);
+  font-style: italic;
+}
+
+.body hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--nm-hair);
+}
+
+.body a {
+  color: var(--nm-maroon);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.body a:hover {
+  color: var(--nm-oxblood);
+  text-decoration-thickness: 2px;
+}
+
+.body strong {
+  font-weight: 700;
+}
+
+.body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+}
+
+.footer {
+  margin-top: clamp(36px, 4vw, 48px);
+  padding-top: 18px;
+  border-top: 1px solid var(--nm-hair);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  font-family: var(--nm-sans);
+  font-size: 14px;
+  color: var(--nm-muted);
+}
+
+.tags {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.tagsLabel {
+  font-weight: 600;
+  color: var(--nm-ink);
+}
+
+.share {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.shareButton {
+  appearance: none;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--nm-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nm-maroon);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+.shareButton:hover {
+  color: var(--nm-oxblood);
+  text-decoration-thickness: 2px;
+}
+
+.copied {
+  font-size: 13px;
+  color: var(--nm-muted);
+}
+
+.more {
+  margin-top: clamp(56px, 6vw, 88px);
+  padding: clamp(28px, 3vw, 44px);
+  background: var(--nm-mist);
+}
+
+.moreTitle {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.1;
+  color: var(--nm-maroon);
+}
+
+.moreText {
+  margin: 14px 0 26px;
+  font-size: var(--nm-lead);
+  line-height: 1.5;
+  font-weight: 500;
+}

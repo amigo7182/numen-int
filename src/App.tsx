@@ -1,84 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import { AnimationEngine } from './components/AnimationEngine';
-import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { MissionSection } from './components/MissionSection';
-import { ValueChainSection } from './components/ValueChainSection';
-import { CompetitiveAdvantageSection } from './components/CompetitiveAdvantageSection';
-import { TeamSection } from './components/TeamSection';
-import { CentralAsianAnalysisSection } from './components/CentralAsianAnalysisSection';
-import { InvestmentSection } from './components/InvestmentSection';
-import { VisionSection } from './components/VisionSection';
-import { ConclusionSection } from './components/ConclusionSection';
-import { ArticlePage } from './components/ArticlePage';
-import { AdminLogin } from './components/admin/AdminLogin';
-import { AdminDashboard } from './components/admin/AdminDashboard';
-import { LanguageProvider } from './contexts/LanguageContext';
+import { lazy, Suspense } from 'react';
+import { HashRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HomePage } from './components/home/HomePage';
+import { ScrollManager } from './components/site/ScrollManager';
 import { ArticlesProvider } from './contexts/ArticlesContext';
+import { LanguageProvider } from './contexts/LanguageContext';
+import { HOME_SECTIONS } from './lib/sections';
 
-function AnimatedBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const engineRef = useRef<AnimationEngine | null>(null);
-  const [scrollY, setScrollY] = useState(0);
+// The article and admin pages load on demand, so the homepage doesn't download the
+// Markdown renderer or the admin forms.
+const ArticlePage = lazy(() => import('./components/article/ArticlePage').then((m) => ({ default: m.ArticlePage })));
+const AdminLogin = lazy(() => import('./components/admin/AdminLogin').then((m) => ({ default: m.AdminLogin })));
+const AdminDashboard = lazy(() =>
+  import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard })),
+);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // Set canvas size to full window
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    // Initialize animation engine
-    engineRef.current = new AnimationEngine(canvas, ctx);
-    engineRef.current.start();
-
-    // Handle scroll for parallax effects
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      window.removeEventListener('scroll', handleScroll);
-      engineRef.current?.stop();
-    };
-  }, []);
-
-  return (
-    <div className="fixed inset-0 z-0">
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full"
-        style={{ transform: `translateY(${scrollY * 0.3}px)` }}
-      />
-    </div>
-  );
-}
-
-function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <MissionSection />
-      <ValueChainSection />
-      <CompetitiveAdvantageSection />
-      <TeamSection />
-      <CentralAsianAnalysisSection />
-      <InvestmentSection />
-      <VisionSection />
-      <ConclusionSection />
-    </>
-  );
+// Unknown paths go home instead of a blank page. A bare in-page link such as "#analysis"
+// arrives here as the path "/analysis", so known section names open that section.
+function FallbackRedirect() {
+  const { pathname } = useLocation();
+  const section = pathname.replace(/^\/+|\/+$/g, '');
+  const target = HOME_SECTIONS.includes(section) ? { pathname: '/', search: `?section=${section}` } : '/';
+  return <Navigate to={target} replace />;
 }
 
 export default function App() {
@@ -86,22 +28,17 @@ export default function App() {
     <LanguageProvider>
       <ArticlesProvider>
         <Router>
-          <div className="relative min-h-screen">
-            {/* Fixed animated background */}
-            <AnimatedBackground />
-
-            {/* Foreground content */}
-            <div className="relative z-10">
-              <Navbar />
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/article/:id" element={<ArticlePage />} />
-                <Route path="/admin" element={<AdminLogin />} />
-                <Route path="/admin/login" element={<AdminLogin />} />
-                <Route path="/admin/dashboard" element={<AdminDashboard />} />
-              </Routes>
-            </div>
-          </div>
+          <ScrollManager />
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/article/:id" element={<ArticlePage />} />
+              <Route path="/admin" element={<AdminLogin />} />
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="*" element={<FallbackRedirect />} />
+            </Routes>
+          </Suspense>
         </Router>
       </ArticlesProvider>
     </LanguageProvider>
