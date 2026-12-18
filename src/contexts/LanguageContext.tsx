@@ -75,11 +75,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 const translations = {
   en: {
     meta: {
-      siteTitle: 'Numen Analytics',
+      siteTitle: 'Numen',
     },
     header: {
       skip: 'Skip to content',
-      homeLabel: 'Numen Analytics, home',
+      homeLabel: 'Numen, home',
       primaryNav: 'Primary',
       menu: 'Menu',
       close: 'Close',
@@ -92,6 +92,7 @@ const translations = {
       forecasting: 'Forecasting',
       advisory: 'Advisory',
       analysis: 'Analysis',
+      podcast: 'Podcast',
       team: 'Team',
       'central-asia': 'Why Central Asia',
       risks: 'Risk areas',
@@ -182,6 +183,10 @@ const translations = {
             expertise: 'Geopolitical risk, energy security and public policy',
             education: 'Harvard Kennedy School',
           },
+          amangeldinov: {
+            role: 'Strategic Advisor to the CEO',
+            expertise: 'Intelligence and Eurasian studies',
+          },
         },
       },
       // The next three sections are adapted from the previous site, without its unsourced
@@ -217,6 +222,20 @@ const translations = {
           water: { name: 'Water and environment', description: 'Conflicts over water resources and environmental risk.' },
         },
       },
+      // The show and episode titles stay in Russian in both languages (src/data/podcast.ts).
+      podcast: {
+        byline: '{subtitle}, a podcast by Numen',
+        description:
+          'Numen co-founders Sagit Bakirov and Talgat Kabdygali discuss Kazakhstan’s politics, world events and global trends from a studio in Cambridge, Massachusetts, and interview politicians and experts. In Russian.',
+        coverAlt: 'Podcast cover: a storm cloud with two lightning bolts above the words Идеальный шторм, by Numen',
+        listenApple: 'Listen on Apple Podcasts',
+        watchYoutube: 'Watch on YouTube',
+        instagram: 'Instagram',
+        recent: 'Recent episodes',
+        allEpisodes: 'All episodes',
+        newTab: '(opens in a new tab)',
+        duration: { hoursMinutes: '{h} h {m} min', hours: '{h} h', minutes: '{m} min' },
+      },
       mission: {
         title: 'Transforming uncertainty into strategic advantage',
         statement:
@@ -237,7 +256,8 @@ const translations = {
       tagline: 'The Strategic Analytics Company for Eurasia',
       whatWeDo: 'What we do',
       company: 'Company',
-      follow: 'Follow',
+      podcast: 'Podcast',
+      follow: 'Follow Numen',
     },
     article: {
       loading: 'Loading…',
@@ -247,7 +267,7 @@ const translations = {
       share: 'Share',
       linkCopied: 'Link copied',
       tags: 'Tags',
-      moreTitle: 'More from Numen Analytics',
+      moreTitle: 'More from Numen',
       moreDescription:
         "Explore our analysis and daily digests on Central Asia's economic trends, geopolitical developments and strategic shifts.",
       viewAll: 'View all articles',
@@ -272,11 +292,11 @@ const translations = {
   },
   ru: {
     meta: {
-      siteTitle: 'Numen Analytics',
+      siteTitle: 'Numen',
     },
     header: {
       skip: 'Перейти к содержанию',
-      homeLabel: 'Numen Analytics, главная',
+      homeLabel: 'Numen, главная',
       primaryNav: 'Основная навигация',
       menu: 'Меню',
       close: 'Закрыть',
@@ -288,6 +308,7 @@ const translations = {
       forecasting: 'Прогнозы',
       advisory: 'Консалтинг',
       analysis: 'Аналитика',
+      podcast: 'Подкаст',
       team: 'Команда',
       'central-asia': 'Почему Центральная Азия',
       risks: 'Риски',
@@ -378,6 +399,10 @@ const translations = {
             expertise: 'Геополитические риски, энергетическая безопасность и государственная политика',
             education: 'Школа Кеннеди Гарвардского университета',
           },
+          amangeldinov: {
+            role: 'Стратегический советник генерального директора',
+            expertise: 'Разведывательный анализ и евразийские исследования',
+          },
         },
       },
       region: {
@@ -411,6 +436,19 @@ const translations = {
           water: { name: 'Вода и экология', description: 'Конфликты из-за водных ресурсов и экологические риски.' },
         },
       },
+      podcast: {
+        byline: 'Подкаст Numen',
+        description:
+          'Сооснователи Numen Сагит Бакиров и Талгат Кабдыгали обсуждают политику Казахстана, мировые события и глобальные тренды в студии в Кембридже (штат Массачусетс) и беседуют с политиками и экспертами.',
+        coverAlt: 'Обложка подкаста: грозовая туча с двумя молниями над словами «Идеальный шторм» и подписью BY NUMEN',
+        listenApple: 'Слушать в Apple Podcasts',
+        watchYoutube: 'Смотреть на YouTube',
+        instagram: 'Instagram',
+        recent: 'Последние выпуски',
+        allEpisodes: 'Все выпуски',
+        newTab: '(открывается в новой вкладке)',
+        duration: { hoursMinutes: '{h} ч {m} мин', hours: '{h} ч', minutes: '{m} мин' },
+      },
       mission: {
         title: 'Превращаем неопределённость в стратегическое преимущество',
         statement:
@@ -431,7 +469,8 @@ const translations = {
       tagline: 'Стратегическая аналитическая компания для Евразии',
       whatWeDo: 'Что мы делаем',
       company: 'Компания',
-      follow: 'Подписывайтесь',
+      podcast: 'Подкаст',
+      follow: 'Numen в соцсетях',
     },
     article: {
       loading: 'Загрузка…',
@@ -441,7 +480,7 @@ const translations = {
       share: 'Поделиться',
       linkCopied: 'Ссылка скопирована',
       tags: 'Теги',
-      moreTitle: 'Другие материалы Numen Analytics',
+      moreTitle: 'Другие материалы Numen',
       moreDescription:
         'Аналитика и ежедневные дайджесты об экономических тенденциях, геополитических событиях и стратегических сдвигах в Центральной Азии.',
       viewAll: 'Все статьи',

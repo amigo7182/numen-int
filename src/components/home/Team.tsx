@@ -1,3 +1,4 @@
+import amangeldinov from '../../assets/team/amangeldinov.jpg';
 import bakirov from '../../assets/team/bakirov.jpg';
 import kabdygali from '../../assets/team/kabdygali.jpg';
 import mussa from '../../assets/team/mussa.jpg';
@@ -6,8 +7,17 @@ import layout from '../site/layout.module.css';
 import styles from './Team.module.css';
 
 // Names stay in Latin script in both languages, as on the founders' bylines and LinkedIn
-// profiles. Roles, expertise and education are translated.
-const FOUNDERS = [
+// profiles. Roles, expertise and education are translated; education, email and LinkedIn
+// are shown only for members who have them.
+interface Member {
+  id: string;
+  name: string;
+  photo: string;
+  email?: string;
+  linkedin?: string;
+}
+
+const MEMBERS: Member[] = [
   {
     id: 'kabdygali',
     name: 'Talgat Kabdygali',
@@ -29,6 +39,13 @@ const FOUNDERS = [
     email: 'bakirov@numenint.com',
     linkedin: 'https://www.linkedin.com/in/sagitbakirov/',
   },
+  {
+    id: 'amangeldinov',
+    name: 'Alisher Amangeldinov',
+    photo: amangeldinov,
+    email: 'amangeldinov@numenint.com',
+    linkedin: 'https://www.linkedin.com/in/alisher-amangeldinov-12ba59309/',
+  },
 ];
 
 export function Team() {
@@ -44,42 +61,51 @@ export function Team() {
           <p className={layout.lead}>{t('home.team.intro')}</p>
         </div>
         <ul className={styles.grid}>
-          {FOUNDERS.map((founder) => (
-            <li key={founder.id} className={styles.member}>
-              {/* The headshot sits inside the brand's open ring, at the monogram's size. */}
-              <div className={styles.portrait}>
-                <img
-                  src={founder.photo}
-                  alt=""
-                  width={66}
-                  height={66}
-                  loading="lazy"
-                  decoding="async"
-                  className={styles.photo}
-                />
-                <svg className={styles.ring} viewBox="0 0 100 100" aria-hidden="true">
-                  <path d="M95.83 45.99 A46 46 0 0 0 4.17 45.99" />
-                  <path d="M95.83 54.01 A46 46 0 0 1 4.17 54.01" />
-                </svg>
-              </div>
-              <h3 className={styles.name}>{founder.name}</h3>
-              <p className={styles.role}>{t(`home.team.members.${founder.id}.role`)}</p>
-              <p className={styles.expertise}>{t(`home.team.members.${founder.id}.expertise`)}</p>
-              <p className={styles.education}>{t(`home.team.members.${founder.id}.education`)}</p>
-              <div className={styles.contact}>
-                <a href={`mailto:${founder.email}`} className={layout.textLink}>
-                  {founder.email}
-                </a>
-                <a
-                  href={founder.linkedin}
-                  className={layout.textLink}
-                  aria-label={(t('home.team.linkedin') as string).replace('{name}', founder.name)}
-                >
-                  LinkedIn
-                </a>
-              </div>
-            </li>
-          ))}
+          {MEMBERS.map((member) => {
+            const copy = t(`home.team.members.${member.id}`);
+            return (
+              <li key={member.id} className={styles.member}>
+                {/* The headshot sits inside the brand's open ring, at the monogram's size. */}
+                <div className={styles.portrait}>
+                  <img
+                    src={member.photo}
+                    alt=""
+                    width={66}
+                    height={66}
+                    loading="lazy"
+                    decoding="async"
+                    className={styles.photo}
+                  />
+                  <svg className={styles.ring} viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M95.83 45.99 A46 46 0 0 0 4.17 45.99" />
+                    <path d="M95.83 54.01 A46 46 0 0 1 4.17 54.01" />
+                  </svg>
+                </div>
+                <h3 className={styles.name}>{member.name}</h3>
+                <p className={styles.role}>{copy.role}</p>
+                <p className={styles.expertise}>{copy.expertise}</p>
+                {copy.education && <p className={styles.education}>{copy.education}</p>}
+                {(member.email || member.linkedin) && (
+                  <div className={styles.contact}>
+                    {member.email && (
+                      <a href={`mailto:${member.email}`} className={layout.textLink}>
+                        {member.email}
+                      </a>
+                    )}
+                    {member.linkedin && (
+                      <a
+                        href={member.linkedin}
+                        className={layout.textLink}
+                        aria-label={(t('home.team.linkedin') as string).replace('{name}', member.name)}
+                      >
+                        LinkedIn
+                      </a>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

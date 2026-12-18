@@ -1,4 +1,4 @@
-/* Numen Analytics design tokens. Import once in src/main.tsx. */
+/* Numen design tokens. Import once in src/main.tsx. */
 :root {
   /* Colour */
   --nm-maroon: #6b0f1c;      /* brand: logo, headings, buttons, the "What we do" band */

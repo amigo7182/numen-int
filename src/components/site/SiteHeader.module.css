@@ -174,7 +174,7 @@
   font-size: 15px;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .navLinks {
     display: none;
   }
@@ -184,7 +184,7 @@
   }
 }
 
-@media (min-width: 1121px) {
+@media (min-width: 1201px) {
   .mobileMenu {
     display: none;
   }

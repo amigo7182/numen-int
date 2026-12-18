@@ -4,6 +4,7 @@ import { useArticles } from '../../contexts/ArticlesContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { consumeScrolledInPage, scrollToSection } from '../../lib/sections';
 import { useDocumentTitle } from '../../lib/useDocumentTitle';
+import { PodcastSection } from '../PodcastSection';
 import { SiteFooter } from '../site/SiteFooter';
 import { SiteHeader } from '../site/SiteHeader';
 import layout from '../site/layout.module.css';
@@ -48,6 +49,7 @@ export function HomePage() {
         <CentralAsia />
         <Risks />
         <Analysis />
+        <PodcastSection />
         <Team />
         <Mission />
       </main>

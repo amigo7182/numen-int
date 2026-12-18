@@ -10,6 +10,7 @@ export const HOME_SECTIONS = [
   'central-asia',
   'risks',
   'analysis',
+  'podcast',
   'team',
   'mission',
 ];

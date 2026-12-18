@@ -6,7 +6,7 @@ import { SectionLink } from './SectionLink';
 import layout from './layout.module.css';
 import styles from './SiteHeader.module.css';
 
-const NAV_SECTIONS = ['platform', 'forecasting', 'advisory', 'analysis', 'team'] as const;
+const NAV_SECTIONS = ['platform', 'forecasting', 'advisory', 'analysis', 'podcast', 'team'] as const;
 const LANGUAGES: Language[] = ['en', 'ru'];
 const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', ru: 'Русский' };
 
@@ -31,7 +31,7 @@ function LanguageSwitch({ className }: { className: string }) {
   );
 }
 
-// Not sticky. Below 1120px the links collapse into a "Menu" button that opens a stacked
+// Not sticky. Below 1200px the links collapse into a "Menu" button that opens a stacked
 // panel; below 560px the language switch moves into that panel too.
 export function SiteHeader() {
   const { t } = useLanguage();
@@ -69,7 +69,7 @@ export function SiteHeader() {
       <div className={`${layout.container} ${styles.bar}`}>
         <HomeLink className={styles.brand} aria-label={t('header.homeLabel')}>
           <img src={ringMark} alt="" width={46} height={46} className={styles.mark} />
-          <span className={styles.wordmark}>NUMEN ANALYTICS</span>
+          <span className={styles.wordmark}>NUMEN</span>
         </HomeLink>
 
         <nav className={styles.navLinks} aria-label={t('header.primaryNav')}>

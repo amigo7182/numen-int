@@ -1,0 +1,218 @@
+/* Values are the approved design's: the #podcast section and the .pod-grid, .ep-row,
+   .ep-link, .btn-light, .btn-ghost and .tlink-light rules in design/reference/Main.dc.html. */
+
+.section {
+  background: var(--nm-maroon);
+  color: #fff;
+}
+
+.inner {
+  padding-top: var(--nm-section-y);
+  padding-bottom: var(--nm-section-y);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(36px, 5vw, 96px);
+  align-items: start;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(44px, 5vw, 80px);
+  line-height: 0.98;
+  color: #fff;
+}
+
+.byline {
+  margin: 12px 0 0;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.15;
+  color: var(--nm-rose);
+}
+
+.description {
+  margin: 26px 0 0;
+  max-width: 620px;
+  font-size: var(--nm-lead);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--nm-rose);
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
+/* White button (.btn-light). */
+.buttonLight {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  background: #fff;
+  color: var(--nm-maroon);
+  font-family: var(--nm-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--nm-radius-button);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.buttonLight:hover {
+  background: var(--nm-rose);
+  color: var(--nm-oxblood);
+}
+
+/* Outlined button (.btn-ghost). */
+.buttonGhost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  font-family: var(--nm-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--nm-radius-button);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.buttonGhost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* White underlined text link (.tlink-light). */
+.textLink {
+  font-family: var(--nm-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.textLink:hover {
+  color: var(--nm-rose);
+  text-decoration-thickness: 2px;
+}
+
+/* A flex item in the row of buttons: centred in a 44px-tall target. */
+.instagram {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.episodesTitle {
+  margin: clamp(48px, 5vw, 72px) 0 0;
+  font-family: var(--nm-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nm-rose-muted);
+}
+
+.episodes {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.episode {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 4px 18px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.number {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--nm-rose-muted);
+}
+
+/* Inline links: vertical padding makes the target at least 44px tall without moving any
+   line of text. */
+.episodeLink {
+  padding: 10px 0;
+  font-size: clamp(21px, 1.7vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  text-decoration: none;
+}
+
+.episodeLink:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.gloss {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--nm-rose);
+}
+
+.meta {
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-family: var(--nm-sans);
+  font-size: 13px;
+  color: var(--nm-rose-muted);
+}
+
+.all {
+  margin: 22px 0 0;
+}
+
+.allLink {
+  padding: 13px 0;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    max-width: 440px;
+  }
+}

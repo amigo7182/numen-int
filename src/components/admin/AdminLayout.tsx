@@ -8,16 +8,16 @@ import styles from './admin.module.css';
 // The admin pages are English only, whatever language the site is set to; lang="en" tells
 // screen readers so when the visitor has chosen Russian.
 export function AdminLayout({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
-  useDocumentTitle(`${title} · Numen Analytics`);
+  useDocumentTitle(`${title} · Numen`);
 
   return (
     <div lang="en" className={styles.page}>
       <header className={styles.header}>
         <div className={`${layout.container} ${styles.bar}`}>
           <div className={styles.brandGroup}>
-            <Link to="/" className={styles.brand} aria-label="Numen Analytics, back to the site">
+            <Link to="/" className={styles.brand} aria-label="Numen, back to the site">
               <img src={ringMark} alt="" width={40} height={40} className={styles.brandMark} />
-              <span className={styles.wordmark}>NUMEN ANALYTICS</span>
+              <span className={styles.wordmark}>NUMEN</span>
             </Link>
             <span className={styles.area}>Admin</span>
           </div>

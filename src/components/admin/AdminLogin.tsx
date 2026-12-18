@@ -37,7 +37,7 @@ export function AdminLogin() {
     >
       <div className={styles.loginColumn}>
         <h1 className={styles.h1}>Admin sign in</h1>
-        <p className={styles.subtle}>Restricted area · Numen Analytics</p>
+        <p className={styles.subtle}>Restricted area · Numen</p>
 
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>

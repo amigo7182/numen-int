@@ -59,3 +59,17 @@ export function localizeReadTime(readTime: string, template: string | null): str
   const match = /^\s*(\d+)\s*min/i.exec(readTime);
   return match ? template.replace('{n}', match[1]) : readTime;
 }
+
+export interface DurationTemplates {
+  hoursMinutes: string;
+  hours: string;
+  minutes: string;
+}
+
+/** 78 -> "1 h 18 min", 44 -> "44 min", 60 -> "1 h", in the templates' language. */
+export function formatDuration(totalMinutes: number, templates: DurationTemplates): string {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  const template = hours === 0 ? templates.minutes : minutes === 0 ? templates.hours : templates.hoursMinutes;
+  return template.replace('{h}', String(hours)).replace('{m}', String(minutes));
+}

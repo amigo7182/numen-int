@@ -27,7 +27,7 @@ p{text-wrap:pretty}
 .an-link:hover{color:#6B0F1C!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:5px}
 .foot-link:hover{color:#FFFFFF!important}
 .menu-btn{display:none!important}
-@media (max-width:1120px){.nav-links,.nav-cta{display:none!important}.menu-btn{display:inline-flex!important}}
+@media (max-width:1200px){.nav-links,.nav-cta{display:none!important}.menu-btn{display:inline-flex!important}}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,46vw,660px) minmax(0,1fr);column-gap:clamp(16px,2.2vw,36px);align-items:center}
 .hero-l{grid-column:1;grid-row:1;text-align:right;position:relative;z-index:2}
 .hero-inst{grid-column:2;grid-row:1}
@@ -70,6 +70,16 @@ p{text-wrap:pretty}
 .field input:focus,.field select:focus,.field textarea:focus{border-bottom:2px solid #6B0F1C;padding-bottom:11px}
 .field [aria-invalid="true"]{border-bottom:2px solid #A3132B;padding-bottom:11px}
 .err{margin:0;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#A3132B}
+.pod-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,96px);align-items:start}
+@media (max-width:900px){.pod-grid{grid-template-columns:minmax(0,1fr)}.pod-art{max-width:440px}}
+.ep-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px;align-items:baseline}
+.ep-link:hover{color:#FFFFFF!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:5px}
+.btn-light{transition:background-color .15s ease,color .15s ease}
+.btn-light:hover{background:#EAD3D7!important;color:#3F0911!important}
+.btn-ghost{transition:background-color .15s ease,border-color .15s ease}
+.btn-ghost:hover{background:rgba(255,255,255,0.1)!important;border-color:#FFFFFF!important;color:#FFFFFF!important}
+.tlink-light{text-decoration-thickness:1px;text-underline-offset:6px}
+.tlink-light:hover{color:#EAD3D7!important;text-decoration-thickness:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </helmet>
@@ -86,6 +96,7 @@ p{text-wrap:pretty}
 <a href="#forecasting" class="navlink" style="color: #2A0E13; text-decoration: none">Forecasting</a>
 <a href="#advisory" class="navlink" style="color: #2A0E13; text-decoration: none">Advisory</a>
 <a href="#analysis" class="navlink" style="color: #2A0E13; text-decoration: none">Analysis</a>
+<a href="#podcast" class="navlink" style="color: #2A0E13; text-decoration: none">Podcast</a>
 <a href="#team" class="navlink" style="color: #2A0E13; text-decoration: none">Team</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 20px">
@@ -103,6 +114,7 @@ p{text-wrap:pretty}
 <a href="#forecasting" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Forecasting</a>
 <a href="#advisory" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Advisory</a>
 <a href="#analysis" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Analysis</a>
+<a href="#podcast" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Podcast</a>
 <a href="#team" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Team</a>
 <a href="#briefing" onClick="{{ closeMenu }}" class="btn" style="margin-top: 20px; display: flex; align-items: center; justify-content: center; min-height: 50px; background: #6B0F1C; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 2px">Request a briefing</a>
 </nav>
@@ -248,6 +260,54 @@ p{text-wrap:pretty}
 </div>
 </section>
 
+<section id="podcast" class="on-dark" aria-labelledby="podcast-title" style="background: #6B0F1C; color: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(80px, 8.5vw, 136px) clamp(20px, 4vw, 64px)">
+<div class="pod-grid">
+<div class="pod-art">
+<img src="/_blob/a2d5c7bcc2160fe9008f7e3bf06c5c73" alt="Podcast cover: a storm cloud with two lightning bolts above the words Идеальный шторм, by Numen" width="1000" height="1000" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1">
+</div>
+<div>
+<h2 id="podcast-title" lang="ru" style="margin: 0; font-weight: 600; font-size: clamp(44px, 5vw, 80px); line-height: 0.98; color: #FFFFFF">Идеальный шторм</h2>
+<p style="margin: 12px 0 0; font-style: italic; font-weight: 500; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.15; color: #EAD3D7">The Perfect Storm, a podcast by Numen</p>
+<p style="margin: 26px 0 0; max-width: 620px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; font-weight: 500; color: #EAD3D7">Numen co-founders Sagit Bakirov and Talgat Kabdygali discuss Kazakhstan’s politics, world events and global trends from a studio in Cambridge, Massachusetts, and interview politicians and experts. In Russian.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px">
+<a href="https://podcasts.apple.com/kz/podcast/%D0%B8%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D1%88%D1%82%D0%BE%D1%80%D0%BC/id1802279881?l=ru" class="btn-light" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; background: #FFFFFF; color: #6B0F1C; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 2px; white-space: nowrap">Listen on Apple Podcasts</a>
+<a href="https://youtube.com/@idealnystorm" class="btn-ghost" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; background: transparent; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.55); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 2px; white-space: nowrap">Watch on YouTube</a>
+<a href="https://www.instagram.com/idealnyistorm/" class="tlink-light" style="margin-left: 8px; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #FFFFFF; text-decoration: underline; white-space: nowrap">Instagram</a>
+</div>
+<h3 style="margin: clamp(48px, 5vw, 72px) 0 0; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #D7ADB4">Recent episodes</h3>
+<ol style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.24)">
+<li class="ep-row" style="padding: 22px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.24)">
+<span style="font-style: italic; font-weight: 500; font-size: 28px; line-height: 1; color: #D7ADB4">05</span>
+<div>
+<a href="https://podcasts.apple.com/kz/podcast/%D1%8D%D0%BF%D0%B8%D0%B7%D0%BE%D0%B4-5-%D0%B2-%D0%BD%D0%B5%D0%B4%D1%80%D0%B0%D1%85-%D0%B7%D0%B5%D0%BC%D0%BB%D0%B8-%D0%B8-%D0%BA%D0%BE%D1%80%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%D1%85-%D0%B4%D0%B6%D0%BE%D1%80%D0%B4%D0%B6%D1%82%D0%B0%D1%83%D0%BD%D0%B0/id1802279881?i=1000704774289&amp;l=ru" lang="ru" class="ep-link" style="font-size: clamp(21px, 1.7vw, 26px); font-weight: 600; line-height: 1.2; color: #FFFFFF; text-decoration: none">В недрах Земли и коридорах Джорджтауна</a>
+<p style="margin: 6px 0 0; font-size: 19px; font-style: italic; font-weight: 500; line-height: 1.35; color: #EAD3D7">Deep in the Earth and the corridors of Georgetown</p>
+<p style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #D7ADB4"><span>24 Apr 2025</span><span>1 h 18 min</span></p>
+</div>
+</li>
+<li class="ep-row" style="padding: 22px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.24)">
+<span style="font-style: italic; font-weight: 500; font-size: 28px; line-height: 1; color: #D7ADB4">04</span>
+<div>
+<a href="https://podcasts.apple.com/kz/podcast/%D1%8D%D0%BF%D0%B8%D0%B7%D0%BE%D0%B4-4-%D1%82%D0%B0%D1%80%D0%B8%D1%84%D0%BD%D1%8B%D0%B5-%D0%B2%D0%BE%D0%B9%D0%BD%D1%8B-%D0%B8-%D0%B3%D0%BB%D0%BE%D0%B1%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D0%B8%D0%B3%D1%80%D1%8B-%D0%BC%D0%B8%D1%80-%D0%B2-%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8/id1802279881?i=1000703669506&amp;l=ru" lang="ru" class="ep-link" style="font-size: clamp(21px, 1.7vw, 26px); font-weight: 600; line-height: 1.2; color: #FFFFFF; text-decoration: none">Тарифные войны и глобальные игры: мир в движении</a>
+<p style="margin: 6px 0 0; font-size: 19px; font-style: italic; font-weight: 500; line-height: 1.35; color: #EAD3D7">Tariff wars and global games: a world in motion</p>
+<p style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #D7ADB4"><span>15 Apr 2025</span><span>44 min</span></p>
+</div>
+</li>
+<li class="ep-row" style="padding: 22px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.24)">
+<span style="font-style: italic; font-weight: 500; font-size: 28px; line-height: 1; color: #D7ADB4">03</span>
+<div>
+<a href="https://podcasts.apple.com/kz/podcast/%D1%8D%D0%BF%D0%B8%D0%B7%D0%BE%D0%B4-3-%D0%B1%D1%8B%D1%82%D1%8C-%D0%B8%D0%BB%D0%B8-%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%D1%81%D1%8F-%D0%B3%D0%B5%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C/id1802279881?i=1000701137045&amp;l=ru" lang="ru" class="ep-link" style="font-size: clamp(21px, 1.7vw, 26px); font-weight: 600; line-height: 1.2; color: #FFFFFF; text-decoration: none">Быть или казаться: геополитическая идентичность Казахстана</a>
+<p style="margin: 6px 0 0; font-size: 19px; font-style: italic; font-weight: 500; line-height: 1.35; color: #EAD3D7">To be or to seem: Kazakhstan’s geopolitical identity</p>
+<p style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #D7ADB4"><span>27 Mar 2025</span><span>50 min</span></p>
+</div>
+</li>
+</ol>
+<p style="margin: 22px 0 0"><a href="https://podcasts.apple.com/kz/podcast/%D0%B8%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D1%88%D1%82%D0%BE%D1%80%D0%BC/id1802279881?l=ru" class="tlink-light" style="font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #FFFFFF; text-decoration: underline">All episodes</a></p>
+</div>
+</div>
+</div>
+</section>
+
 <section id="team" aria-labelledby="team-title" style="background: #F8F3F4">
 <div style="max-width: 1360px; margin: 0 auto; padding: clamp(80px, 8.5vw, 136px) clamp(20px, 4vw, 64px)">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 64px">
@@ -381,8 +441,14 @@ p{text-wrap:pretty}
 <a href="#team" class="foot-link" style="color: #EAD3D7; text-decoration: none">Team</a>
 <a href="#briefing" class="foot-link" style="color: #EAD3D7; text-decoration: none">Request a briefing</a>
 </nav>
+<nav aria-label="Podcast" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D7ADB4">Podcast</p>
+<a href="https://podcasts.apple.com/kz/podcast/%D0%B8%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D1%88%D1%82%D0%BE%D1%80%D0%BC/id1802279881?l=ru" class="foot-link" style="color: #EAD3D7; text-decoration: none">Apple Podcasts</a>
+<a href="https://youtube.com/@idealnystorm" class="foot-link" style="color: #EAD3D7; text-decoration: none">YouTube</a>
+<a href="https://www.instagram.com/idealnyistorm/" class="foot-link" style="color: #EAD3D7; text-decoration: none">Instagram</a>
+</nav>
 <nav aria-label="Follow" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 15px">
-<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D7ADB4">Follow</p>
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D7ADB4">Follow Numen</p>
 <a href="https://www.instagram.com/numen_intel/" class="foot-link" style="color: #EAD3D7; text-decoration: none">Instagram</a>
 </nav>
 </div>
@@ -395,7 +461,7 @@ p{text-wrap:pretty}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"autoScan":{"editor":"boolean","default":true,"section":"Globe"},"showCorridors":{"editor":"boolean","default":true,"section":"Globe"},"$preview":{"width":1440,"height":5300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"autoScan":{"editor":"boolean","default":true,"section":"Globe"},"showCorridors":{"editor":"boolean","default":true,"section":"Globe"},"$preview":{"width":1440,"height":6500}}'>
 class Component extends DCLogic {
   cityData() {
     return [
