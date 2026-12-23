@@ -22,6 +22,60 @@ export function formatShortDate(isoDate: string, language: Language): string {
   return `${day} ${SHORT_MONTHS[language][month - 1]} ${year}`;
 }
 
+/** "17 Dec" / "17 дек.": a digest row, where the year is clear from the context. */
+export function formatDayMonth(isoDate: string, language: Language): string {
+  const parts = parseIsoDate(isoDate);
+  if (!parts) return isoDate;
+  const [, month, day] = parts;
+  return `${day} ${SHORT_MONTHS[language][month - 1]}`;
+}
+
+// Full month names: Russian uses the genitive after a day ("18 декабря") and the nominative
+// on its own ("Декабрь 2026").
+const MONTHS_AFTER_DAY: Record<Language, string[]> = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+};
+const MONTHS_ALONE: Record<Language, string[]> = {
+  en: MONTHS_AFTER_DAY.en,
+  ru: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+};
+const WEEKDAYS: Record<Language, string[]> = {
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  ru: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'],
+};
+
+// Day of the week, 0 = Sunday, worked out from the calendar date itself (Sakamoto's method),
+// so it never depends on the visitor's time zone.
+function weekdayIndex(year: number, month: number, day: number): number {
+  const offsets = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+  const y = month < 3 ? year - 1 : year;
+  return (y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) + offsets[month - 1] + day) % 7;
+}
+
+/** "Friday" / "Пятница": above the latest digest's date. */
+export function formatWeekday(isoDate: string, language: Language): string {
+  const parts = parseIsoDate(isoDate);
+  if (!parts) return '';
+  return WEEKDAYS[language][weekdayIndex(...parts)];
+}
+
+/** "18 December 2026" / "18 декабря 2026": the latest digest's date. */
+export function formatFullDate(isoDate: string, language: Language): string {
+  const parts = parseIsoDate(isoDate);
+  if (!parts) return isoDate;
+  const [year, month, day] = parts;
+  return `${day} ${MONTHS_AFTER_DAY[language][month - 1]} ${year}`;
+}
+
+/** "December 2026" / "Декабрь 2026": a month heading in the digest archive. */
+export function formatMonthYear(isoDate: string, language: Language): string {
+  const parts = parseIsoDate(isoDate);
+  if (!parts) return isoDate;
+  const [year, month] = parts;
+  return `${MONTHS_ALONE[language][month - 1]} ${year}`;
+}
+
 const LONG_LOCALES: Record<Language, string> = { en: 'en-GB', ru: 'ru-RU' };
 
 /** "30 September 2024" / "30 сентября 2024 г.": the article page. */

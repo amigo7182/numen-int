@@ -1,0 +1,73 @@
+/* The digest archive: a single reading column like the article page, with the homepage's
+   heading and the digest rows grouped under month labels. */
+
+.main {
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: var(--nm-section-y);
+}
+
+.column {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.back {
+  margin: 0;
+  font-family: var(--nm-sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--nm-maroon);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--nm-oxblood);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.title {
+  margin: clamp(20px, 2.5vw, 32px) 0 0;
+  font-weight: 600;
+  font-size: var(--nm-h2);
+  line-height: 1;
+  color: var(--nm-maroon);
+}
+
+.intro {
+  margin-top: 18px;
+}
+
+.months {
+  margin-top: clamp(40px, 4vw, 64px);
+}
+
+.month + .month {
+  margin-top: clamp(40px, 4vw, 56px);
+}
+
+.monthTitle {
+  margin: 0;
+  font-family: var(--nm-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nm-muted);
+}
+
+.rows {
+  margin-top: 14px;
+}
+
+.status {
+  margin: clamp(40px, 4vw, 64px) 0 0;
+  font-family: var(--nm-sans);
+  font-size: 15px;
+  color: var(--nm-muted);
+}

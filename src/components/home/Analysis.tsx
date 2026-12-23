@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useArticles } from '../../contexts/ArticlesContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { byNewest } from '../../data/articles';
+import { isDigest } from '../../lib/digests';
 import { formatShortDate, localizeReadTime } from '../../lib/format';
 import { dataLabel } from '../../lib/labels';
 import layout from '../site/layout.module.css';
@@ -9,18 +11,13 @@ import styles from './Analysis.module.css';
 
 const ALL = 'All';
 
-// Newest first: by date, then by id for articles published the same day.
-function byNewest(a: { date: string; id: number }, b: { date: string; id: number }) {
-  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-  return b.id - a.id;
-}
-
 export function Analysis() {
   const { t, language } = useLanguage();
   const { articles, loading, error } = useArticles();
   const [filter, setFilter] = useState(ALL);
 
-  const sorted = useMemo(() => [...articles].sort(byNewest), [articles]);
+  // Daily digests have their own section, so they appear in neither the list nor the counts.
+  const sorted = useMemo(() => articles.filter((a) => !isDigest(a)).sort(byNewest), [articles]);
   // A pill for every category with at least one article, in order of the newest article in it.
   const categories = useMemo(() => [...new Set(sorted.map((a) => a.category))], [sorted]);
   const active = categories.includes(filter) ? filter : ALL;

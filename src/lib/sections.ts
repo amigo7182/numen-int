@@ -7,6 +7,7 @@ export const HOME_SECTIONS = [
   'platform',
   'forecasting',
   'advisory',
+  'digest',
   'central-asia',
   'risks',
   'analysis',

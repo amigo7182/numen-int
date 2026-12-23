@@ -71,6 +71,21 @@ export async function createArticle(article: NewArticle): Promise<Article> {
   return handle(res);
 }
 
+// Saves changes to an existing article or digest. Its id, and so its URL, stay the same.
+export async function updateArticle(id: number, article: NewArticle): Promise<Article> {
+  const token = getToken();
+  if (!token) throw new Error('Not authenticated');
+  const res = await fetch(`${API_BASE}/articles/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(article),
+  });
+  return handle(res);
+}
+
 export async function deleteArticle(id: number): Promise<void> {
   const token = getToken();
   if (!token) throw new Error('Not authenticated');

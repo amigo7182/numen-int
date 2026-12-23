@@ -80,6 +80,9 @@ p{text-wrap:pretty}
 .btn-ghost:hover{background:rgba(255,255,255,0.1)!important;border-color:#FFFFFF!important;color:#FFFFFF!important}
 .tlink-light{text-decoration-thickness:1px;text-underline-offset:6px}
 .tlink-light:hover{color:#EAD3D7!important;text-decoration-thickness:2px}
+.dg-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4vw,72px);align-items:start}
+@media (max-width:900px){.dg-grid{grid-template-columns:minmax(0,1fr)}}
+.dg-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-items:baseline}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </helmet>
@@ -92,9 +95,8 @@ p{text-wrap:pretty}
 <span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.38em; white-space: nowrap">NUMEN ANALYTICS</span>
 </a>
 <nav class="nav-links" aria-label="Primary" style="display: flex; align-items: center; gap: clamp(20px, 2.2vw, 36px); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500">
-<a href="#platform" class="navlink" style="color: #2A0E13; text-decoration: none">Platform</a>
-<a href="#forecasting" class="navlink" style="color: #2A0E13; text-decoration: none">Forecasting</a>
-<a href="#advisory" class="navlink" style="color: #2A0E13; text-decoration: none">Advisory</a>
+<a href="#what-we-do" class="navlink" style="color: #2A0E13; text-decoration: none">What we do</a>
+<a href="#digest" class="navlink" style="color: #2A0E13; text-decoration: none">Daily digest</a>
 <a href="#analysis" class="navlink" style="color: #2A0E13; text-decoration: none">Analysis</a>
 <a href="#podcast" class="navlink" style="color: #2A0E13; text-decoration: none">Podcast</a>
 <a href="#team" class="navlink" style="color: #2A0E13; text-decoration: none">Team</a>
@@ -110,9 +112,8 @@ p{text-wrap:pretty}
 </div>
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
 <nav id="mobile-menu" aria-label="Menu" style="border-top: 1px solid #F0E6E8; padding: 8px clamp(20px, 4vw, 64px) 24px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 500">
-<a href="#platform" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Platform</a>
-<a href="#forecasting" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Forecasting</a>
-<a href="#advisory" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Advisory</a>
+<a href="#what-we-do" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">What we do</a>
+<a href="#digest" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Daily digest</a>
 <a href="#analysis" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Analysis</a>
 <a href="#podcast" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Podcast</a>
 <a href="#team" onClick="{{ closeMenu }}" style="padding: 14px 0; color: #2A0E13; text-decoration: none; border-bottom: 1px solid #F0E6E8">Team</a>
@@ -220,6 +221,44 @@ p{text-wrap:pretty}
 <p style="margin: 0; font-size: clamp(19px, 1.45vw, 22px); line-height: 1.45; font-weight: 500; color: #EAD3D7">Briefings and tailored analysis for investors, companies and public institutions with decisions to make in the region.</p>
 </li>
 </ol>
+</div>
+</section>
+
+<section id="digest" aria-labelledby="digest-title" style="background: #F8F3F4">
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(80px, 8.5vw, 136px) clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 64px">
+<h2 id="digest-title" style="margin: 0; flex: 1 1 360px; font-weight: 600; font-size: clamp(40px, 4.6vw, 72px); line-height: 1; color: #6B0F1C">Daily digest</h2>
+<p style="margin: 0; flex: 1 1 340px; max-width: 540px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; font-weight: 500; color: #2A0E13">Short daily briefings on what changed across the region and why it matters.</p>
+</div>
+<div class="dg-grid" style="margin-top: clamp(40px, 4vw, 64px)">
+<article style="background: #FFFFFF; padding: clamp(28px, 3vw, 48px); border-top: 2px solid #6B0F1C">
+<p style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #765A5F">Friday</p>
+<p style="margin: 6px 0 0; font-weight: 600; font-size: clamp(36px, 3.4vw, 54px); line-height: 1; color: #6B0F1C">18 December 2026</p>
+<h3 style="margin: 22px 0 0; font-weight: 600; font-size: clamp(26px, 2.3vw, 36px); line-height: 1.12"><a href="#digest" class="an-link" style="color: #2A0E13; text-decoration: none">Water, transit and elections: what to watch this week</a></h3>
+<p style="margin: 16px 0 0; font-size: clamp(19px, 1.5vw, 21px); line-height: 1.5; font-weight: 500; color: #2A0E13">Each digest opens with a two-sentence summary of the day’s main development and why it matters for decisions in the region.</p>
+<p style="margin: 28px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #765A5F">In this digest</p>
+<ol style="list-style: none; margin: 10px 0 0; padding: 0">
+<li style="display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-top: 1px solid #E8DCDE; font-size: 20px; font-weight: 500; line-height: 1.35; color: #2A0E13"><span style="min-width: 18px; font-style: italic; color: #6B0F1C">1</span>Water allocation in the Ferghana Valley</li>
+<li style="display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-top: 1px solid #E8DCDE; font-size: 20px; font-weight: 500; line-height: 1.35; color: #2A0E13"><span style="min-width: 18px; font-style: italic; color: #6B0F1C">2</span>Middle Corridor freight across the Caspian</li>
+<li style="display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-top: 1px solid #E8DCDE; border-bottom: 1px solid #E8DCDE; font-size: 20px; font-weight: 500; line-height: 1.35; color: #2A0E13"><span style="min-width: 18px; font-style: italic; color: #6B0F1C">3</span>Kyrgyzstan’s parliamentary calendar</li>
+</ol>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px">
+<a href="#digest" class="btn" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; background: #6B0F1C; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 2px; white-space: nowrap">Read the digest</a>
+<span style="font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #765A5F">4 min read</span>
+</div>
+</article>
+<div>
+<p style="margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #765A5F">Earlier digests</p>
+<ol style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid #E3D3D6">
+<li class="dg-row" style="padding: 18px 0; border-bottom: 1px solid #E3D3D6"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #765A5F; font-variant-numeric: tabular-nums; white-space: nowrap">17 Dec</span><a href="#digest" class="an-link" style="font-size: 21px; font-weight: 600; line-height: 1.25; color: #2A0E13; text-decoration: none">Uranium, copper and the new minerals diplomacy</a></li>
+<li class="dg-row" style="padding: 18px 0; border-bottom: 1px solid #E3D3D6"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #765A5F; font-variant-numeric: tabular-nums; white-space: nowrap">16 Dec</span><a href="#digest" class="an-link" style="font-size: 21px; font-weight: 600; line-height: 1.25; color: #2A0E13; text-decoration: none">What the C5+1 track means for regional investors</a></li>
+<li class="dg-row" style="padding: 18px 0; border-bottom: 1px solid #E3D3D6"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #765A5F; font-variant-numeric: tabular-nums; white-space: nowrap">15 Dec</span><a href="#digest" class="an-link" style="font-size: 21px; font-weight: 600; line-height: 1.25; color: #2A0E13; text-decoration: none">Caspian ports and the race for east–west freight</a></li>
+<li class="dg-row" style="padding: 18px 0; border-bottom: 1px solid #E3D3D6"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #765A5F; font-variant-numeric: tabular-nums; white-space: nowrap">14 Dec</span><a href="#digest" class="an-link" style="font-size: 21px; font-weight: 600; line-height: 1.25; color: #2A0E13; text-decoration: none">Remittances, the tenge and winter energy demand</a></li>
+<li class="dg-row" style="padding: 18px 0; border-bottom: 1px solid #E3D3D6"><span style="font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #765A5F; font-variant-numeric: tabular-nums; white-space: nowrap">11 Dec</span><a href="#digest" class="an-link" style="font-size: 21px; font-weight: 600; line-height: 1.25; color: #2A0E13; text-decoration: none">Azerbaijan’s place in Central Asian cooperation</a></li>
+</ol>
+<p style="margin: 22px 0 0"><a href="#digest" class="tlink" style="font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #6B0F1C; text-decoration: underline">All digests</a></p>
+</div>
+</div>
 </div>
 </section>
 
@@ -437,6 +476,7 @@ p{text-wrap:pretty}
 </nav>
 <nav aria-label="Company" style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; font-size: 15px">
 <p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #D7ADB4">Company</p>
+<a href="#digest" class="foot-link" style="color: #EAD3D7; text-decoration: none">Daily digest</a>
 <a href="#analysis" class="foot-link" style="color: #EAD3D7; text-decoration: none">Analysis</a>
 <a href="#team" class="foot-link" style="color: #EAD3D7; text-decoration: none">Team</a>
 <a href="#briefing" class="foot-link" style="color: #EAD3D7; text-decoration: none">Request a briefing</a>
@@ -461,7 +501,7 @@ p{text-wrap:pretty}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"autoScan":{"editor":"boolean","default":true,"section":"Globe"},"showCorridors":{"editor":"boolean","default":true,"section":"Globe"},"$preview":{"width":1440,"height":6500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"autoScan":{"editor":"boolean","default":true,"section":"Globe"},"showCorridors":{"editor":"boolean","default":true,"section":"Globe"},"$preview":{"width":1440,"height":7450}}'>
 class Component extends DCLogic {
   cityData() {
     return [
@@ -531,7 +571,7 @@ class Component extends DCLogic {
       });
     }
 
-    const all = this.articleData();
+    const all = this.articleData().filter((a) => a.type !== 'Daily Digest');
     const filter = st.filter || 'All';
     const cats = ['All'];
     all.forEach((a) => { if (cats.indexOf(a.category) < 0) cats.push(a.category); });
