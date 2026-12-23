@@ -32,7 +32,7 @@ export function SiteFooter() {
 
           <nav aria-label={t('footer.company')} className={styles.column}>
             <p className={styles.columnTitle}>{t('footer.company')}</p>
-            {['central-asia', 'analysis', 'podcast', 'team', 'mission'].map((id) => (
+            {['digest', 'central-asia', 'analysis', 'podcast', 'team', 'mission'].map((id) => (
               <SectionLink key={id} section={id} className={styles.link}>
                 {t(`nav.${id}`)}
               </SectionLink>

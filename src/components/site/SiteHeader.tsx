@@ -6,7 +6,7 @@ import { SectionLink } from './SectionLink';
 import layout from './layout.module.css';
 import styles from './SiteHeader.module.css';
 
-const NAV_SECTIONS = ['platform', 'forecasting', 'advisory', 'analysis', 'podcast', 'team'] as const;
+const NAV_SECTIONS = ['what-we-do', 'digest', 'analysis', 'podcast', 'team'] as const;
 const LANGUAGES: Language[] = ['en', 'ru'];
 const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', ru: 'Русский' };
 

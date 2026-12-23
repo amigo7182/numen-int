@@ -88,6 +88,8 @@ const translations = {
     },
     // Section links, shared by the header and footer.
     nav: {
+      'what-we-do': 'What we do',
+      digest: 'Daily digest',
       platform: 'Platform',
       forecasting: 'Forecasting',
       advisory: 'Advisory',
@@ -152,6 +154,25 @@ const translations = {
             'Briefings and tailored analysis for investors, companies and public institutions with decisions to make in the region.',
         },
       },
+      // The daily digest section and the #/digests archive. Digest titles, summaries and
+      // dates come from the database.
+      digest: {
+        title: 'Daily digest',
+        intro: 'Short daily briefings on what changed across the region and why it matters.',
+        inThisDigest: 'In this digest',
+        readDigest: 'Read the digest',
+        earlier: 'Earlier digests',
+        all: 'All digests',
+        back: 'Back to the daily digest',
+        loading: 'Loading the latest digest…',
+        error: 'The digests could not be loaded. Please try again later.',
+        empty: 'No digests have been published yet.',
+        archive: {
+          title: 'All digests',
+          intro: 'Every daily digest, newest first.',
+          loading: 'Loading the digests…',
+        },
+      },
       analysis: {
         title: 'Central Asian Analysis & Daily Digests',
         intro: 'Commentary on Central Asia and the wider region from the Numen team.',
@@ -185,7 +206,7 @@ const translations = {
           },
           amangeldinov: {
             role: 'Strategic Advisor to the CEO',
-            expertise: 'Intelligence and Eurasian studies',
+            expertise: 'American and Eurasian Studies',
           },
         },
       },
@@ -285,6 +306,7 @@ const translations = {
         Geopolitics: 'Geopolitics',
         Environment: 'Environment',
         Technology: 'Technology',
+        Digest: 'Digest',
       },
       // null: English shows the read time exactly as stored ("4 min read").
       readTime: null,
@@ -304,6 +326,8 @@ const translations = {
       language: 'Язык',
     },
     nav: {
+      'what-we-do': 'Что мы делаем',
+      digest: 'Ежедневный дайджест',
       platform: 'Платформа',
       forecasting: 'Прогнозы',
       advisory: 'Консалтинг',
@@ -368,6 +392,23 @@ const translations = {
             'Брифинги и аналитика под задачу для инвесторов, компаний и государственных институтов, которым предстоит принимать решения в регионе.',
         },
       },
+      digest: {
+        title: 'Ежедневный дайджест',
+        intro: 'Короткие ежедневные обзоры: что изменилось в регионе и почему это важно.',
+        inThisDigest: 'В этом выпуске',
+        readDigest: 'Читать дайджест',
+        earlier: 'Предыдущие выпуски',
+        all: 'Все выпуски',
+        back: 'Назад к дайджесту',
+        loading: 'Загружаем свежий дайджест…',
+        error: 'Не удалось загрузить дайджесты. Попробуйте позже.',
+        empty: 'Дайджесты пока не опубликованы.',
+        archive: {
+          title: 'Все выпуски дайджеста',
+          intro: 'Все ежедневные дайджесты, от новых к старым.',
+          loading: 'Загружаем дайджесты…',
+        },
+      },
       analysis: {
         title: 'Анализ Центральной Азии и ежедневные дайджесты',
         intro: 'Комментарии команды Numen о Центральной Азии и регионе в целом.',
@@ -401,7 +442,7 @@ const translations = {
           },
           amangeldinov: {
             role: 'Стратегический советник генерального директора',
-            expertise: 'Разведывательный анализ и евразийские исследования',
+            expertise: 'Американские и евразийские исследования',
           },
         },
       },
@@ -497,6 +538,7 @@ const translations = {
         Geopolitics: 'Геополитика',
         Environment: 'Экология',
         Technology: 'Технологии',
+        Digest: 'Дайджест',
       },
       readTime: '{n} мин чтения',
     },

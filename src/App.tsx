@@ -9,6 +9,9 @@ import { HOME_SECTIONS } from './lib/sections';
 // The article and admin pages load on demand, so the homepage doesn't download the
 // Markdown renderer or the admin forms.
 const ArticlePage = lazy(() => import('./components/article/ArticlePage').then((m) => ({ default: m.ArticlePage })));
+const DigestArchive = lazy(() =>
+  import('./components/digest/DigestArchive').then((m) => ({ default: m.DigestArchive })),
+);
 const AdminLogin = lazy(() => import('./components/admin/AdminLogin').then((m) => ({ default: m.AdminLogin })));
 const AdminDashboard = lazy(() =>
   import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard })),
@@ -33,6 +36,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/article/:id" element={<ArticlePage />} />
+              <Route path="/digests" element={<DigestArchive />} />
               <Route path="/admin" element={<AdminLogin />} />
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin/dashboard" element={<AdminDashboard />} />

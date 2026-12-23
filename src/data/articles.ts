@@ -12,6 +12,12 @@ export interface Article {
   tags: string[];
 }
 
+/** Newest first: by date ('YYYY-MM-DD' sorts as text), then by id for the same day. */
+export function byNewest(a: { date: string; id: number }, b: { date: string; id: number }): number {
+  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+  return b.id - a.id;
+}
+
 export const categories = [
   "All",
   "Economics",

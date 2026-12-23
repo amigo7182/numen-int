@@ -10,6 +10,7 @@ import { SiteHeader } from '../site/SiteHeader';
 import layout from '../site/layout.module.css';
 import { Analysis } from './Analysis';
 import { CentralAsia } from './CentralAsia';
+import { DigestSection } from './DigestSection';
 import { Hero } from './Hero';
 import { Mission } from './Mission';
 import { Risks } from './Risks';
@@ -46,6 +47,7 @@ export function HomePage() {
       <main>
         <Hero />
         <WhatWeDo />
+        <DigestSection />
         <CentralAsia />
         <Risks />
         <Analysis />

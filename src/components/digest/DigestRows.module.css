@@ -1,0 +1,42 @@
+/* Date-and-title rows: the homepage's "Earlier digests" and the archive page. Values are the
+   approved design's .dg-row (design/reference/Main.dc.html). */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #e3d3d6;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid #e3d3d6;
+}
+
+.date {
+  font-family: var(--nm-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nm-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--nm-ink);
+  text-decoration: none;
+}
+
+.title:hover {
+  color: var(--nm-maroon);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}

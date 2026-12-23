@@ -429,6 +429,238 @@ textarea.input {
   color: var(--nm-ink);
 }
 
+/* Article and digest forms: heading row, edit mode and footer */
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+
+.editingNote {
+  margin: 0;
+  font-size: 14px;
+  color: var(--nm-muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.editingTag {
+  font-weight: 600;
+  color: var(--nm-maroon);
+}
+
+.footerStatus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+/* Digest form: the Markdown box beside its live preview */
+.editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  align-items: start;
+}
+
+.contentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.contentBox {
+  min-height: 420px;
+}
+
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.secondary:disabled:hover {
+  background: #fff;
+  color: var(--nm-maroon);
+}
+
+.previewColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The label row on the left holds a 44px button; match its height so both boxes line up. */
+.previewColumn > .label {
+  margin: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.preview {
+  box-sizing: border-box;
+  min-height: 420px;
+  max-height: 600px;
+  overflow: auto;
+  padding: 24px 28px 28px;
+  background: var(--nm-mist);
+  border-top: 2px solid var(--nm-maroon);
+  font-family: var(--nm-serif);
+  color: var(--nm-ink);
+  overflow-wrap: break-word;
+}
+
+.previewKicker {
+  margin: 0;
+  font-family: var(--nm-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nm-muted);
+}
+
+.previewTitle {
+  margin: 10px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--nm-ink);
+}
+
+.previewSummary {
+  margin: 12px 0 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.previewContents {
+  margin: 20px 0 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--nm-hair);
+  border-bottom: 1px solid var(--nm-hair);
+}
+
+.previewLabel {
+  margin: 0 0 6px;
+  font-family: var(--nm-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nm-muted);
+}
+
+.previewContentsList {
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.previewContentsList li::marker {
+  font-style: italic;
+  color: var(--nm-maroon);
+}
+
+.previewBody {
+  margin-top: 22px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.previewBody > :first-child {
+  margin-top: 0;
+}
+
+.previewBody p {
+  margin: 0 0 1em;
+}
+
+.previewBody h2 {
+  margin: 1.5em 0 0.4em;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--nm-maroon);
+}
+
+.previewBody h3,
+.previewBody h4 {
+  margin: 1.3em 0 0.3em;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.previewBody ul,
+.previewBody ol {
+  margin: 0 0 1em;
+  padding-left: 1.3em;
+}
+
+.previewBody li {
+  margin: 0.3em 0;
+}
+
+.previewBody li::marker {
+  color: var(--nm-maroon);
+}
+
+.previewBody blockquote {
+  margin: 1.2em 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--nm-maroon);
+  font-style: italic;
+}
+
+.previewBody a {
+  color: var(--nm-maroon);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.previewBody hr {
+  margin: 1.6em 0;
+  border: 0;
+  border-top: 1px solid var(--nm-hair);
+}
+
+.previewBody code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+}
+
+.previewBody pre {
+  overflow-x: auto;
+}
+
+@media (max-width: 1000px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contentBox,
+  .preview {
+    min-height: 280px;
+  }
+}
+
 @media (max-width: 720px) {
   .formGrid {
     grid-template-columns: minmax(0, 1fr);

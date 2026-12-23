@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import { useLanguage } from '../../contexts/LanguageContext';
 import type { Article } from '../../data/articles';
 import { fetchArticle } from '../../lib/api';
+import { isDigest } from '../../lib/digests';
 import { formatLongDate, localizeReadTime } from '../../lib/format';
 import { dataLabel } from '../../lib/labels';
+import { withoutLeadingTitle } from '../../lib/markdown';
 import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import { SectionLink } from '../site/SectionLink';
 import { SiteFooter } from '../site/SiteFooter';
@@ -25,11 +27,6 @@ type LoadState =
 const MARKDOWN_COMPONENTS: Components = {
   h1: ({ children }) => <h2>{children}</h2>,
 };
-
-// Articles open with a "# Title" line that repeats the title the page already shows.
-function withoutLeadingTitle(markdown: string): string {
-  return markdown.replace(/^\s*#(?!#)[^\n]*\n+/, '');
-}
 
 export function ArticlePage() {
   const { id } = useParams<{ id: string }>();
@@ -62,6 +59,9 @@ export function ArticlePage() {
     state.status === 'ready' ? `${state.article.title} · ${t('meta.siteTitle')}` : t('meta.siteTitle'),
   );
 
+  // Digests aren't listed in Analysis, so a digest's back link returns to the digest section.
+  const digest = state.status === 'ready' && isDigest(state.article);
+
   return (
     <div className={layout.site}>
       <SiteHeader />
@@ -69,9 +69,9 @@ export function ArticlePage() {
         <div className={layout.container}>
           <div className={styles.column}>
             <p className={styles.back}>
-              <SectionLink section="analysis" className={styles.backLink}>
+              <SectionLink section={digest ? 'digest' : 'analysis'} className={styles.backLink}>
                 <span aria-hidden="true">← </span>
-                {t('article.backButton')}
+                {t(digest ? 'home.digest.back' : 'article.backButton')}
               </SectionLink>
             </p>
             {state.status === 'ready' ? (
@@ -118,11 +118,14 @@ function ArticleView({ article }: { article: Article }) {
     }
   }
 
+  const digest = isDigest(article);
+
   return (
     <article className={styles.article} aria-labelledby="article-title">
       <p className={styles.kicker}>
         <span>{dataLabel(t, 'types', article.type)}</span>
-        <span>{dataLabel(t, 'categories', article.category)}</span>
+        {/* A digest's category is always "Digest", which would only repeat its type. */}
+        {!digest && <span>{dataLabel(t, 'categories', article.category)}</span>}
       </p>
       <h1 id="article-title" className={styles.title}>
         {article.title}
@@ -161,9 +164,15 @@ function ArticleView({ article }: { article: Article }) {
           {t('article.moreTitle')}
         </h2>
         <p className={styles.moreText}>{t('article.moreDescription')}</p>
-        <SectionLink section="analysis" className={layout.button}>
-          {t('article.viewAll')}
-        </SectionLink>
+        {digest ? (
+          <Link to="/digests" className={layout.button}>
+            {t('home.digest.all')}
+          </Link>
+        ) : (
+          <SectionLink section="analysis" className={layout.button}>
+            {t('article.viewAll')}
+          </SectionLink>
+        )}
       </aside>
     </article>
   );
